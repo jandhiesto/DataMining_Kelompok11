@@ -2,7 +2,9 @@
 data/*.parquet
 data/*.tmp
 data/old/
+dblp_2026_12_01/data/*.parquet
 *.xml
+*.xml.gz
 *.dtd
 
 # personal files
