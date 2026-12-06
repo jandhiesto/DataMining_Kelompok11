@@ -1,0 +1,20 @@
+{
+  "n_venues_all": 4379,
+  "spearman_all": 0.987,
+  "spearman_all_p": 0.0,
+  "kendall_all": 0.9041,
+  "kendall_all_p": 0.0,
+  "spearman_top50": 0.8576,
+  "spearman_top50_p": 1.814773907600472e-15,
+  "kendall_top50": 0.6909,
+  "kendall_top50_p": 1.47396469958036e-12,
+  "top10_overlap_count": 8,
+  "only_in_top10_papers": [
+    "CHI",
+    "ICC [icc]"
+  ],
+  "only_in_top10_authors": [
+    "ICML",
+    "IROS"
+  ]
+}

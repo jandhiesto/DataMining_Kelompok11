@@ -1,0 +1,5 @@
+min_support_pct,min_confidence_pct,rules_P1,rules_P2,rules_P3,rules_P4,stable_4_of_4,stable_ge_3_of_4
+0.05,25,15,28,82,832,7,22
+0.05,30,7,21,62,710,5,17
+0.05,40,5,9,34,442,3,7
+0.05,50,2,4,25,275,0,2

@@ -1,0 +1,6 @@
+rule_keys,rule_names,lift_P1,support_P1,n_periods,last_period
+{eucc} -> {cdc},{ECC [eucc]} -> {CDC},33.2585179737162,0.0007722308807872639,1,P1
+{amcc} -> {cdc},{ACC} -> {CDC},31.60707907390315,0.002036176796465717,1,P1
+"{globecom, icc} -> {vtc}","{GLOBECOM, ICC [icc]} -> {VTC Fall}",26.96518314639401,0.0008003907726532791,1,P1
+{cscw} -> {chi},{CSCW Companion} -> {CHI},26.902806646085928,0.0007224095336396985,1,P1
+{globecom} -> {icc},{GLOBECOM} -> {ICC [icc]},21.5762270870346,0.003200480017849039,1,P1
