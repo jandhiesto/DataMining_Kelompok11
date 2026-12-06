@@ -105,7 +105,7 @@ Verifikasi independen dijalankan pada **`1,699,808`** publikasi konferensi utama
 
 ### Risiko & Batasan Ide D (Opsi Sekunder — Alasan Tidak Dipilih sebagai Langkah Pertama)
 1. **Celah Cakupan Domain & Geografi:** DBLP hanya mencakup ilmu komputer dan tidak memuat afiliasi institusi/negara; tren riset CS global tidak otomatis mencerminkan kesiapan talenta atau permintaan industri lokal Indonesia (Bandung/Walini).
-2. **Kesalahan Interpretasi Spasial:** Lift tinggi antarklaster publikasi (`2,74`) menunjukkan tumpang-tindih komunitas riset global, **bukan** bukti langsung bahwa dua gedung laboratorium harus dibangun bersebelahan secara fisik.
+2. **Kesalahan Interpretasi Spasial:** Lift tinggi antarklaster publikasi (`2.69`) menunjukkan tumpang-tindih komunitas riset global, **bukan** bukti langsung bahwa dua gedung laboratorium harus dibangun bersebelahan secara fisik.
 3. **Risiko Pengadaan Publik & Konsentrasi Klien:** Siklus tender KEK/STP/BUMN lambat (`6–18 bulan`) dan jadwal proyek strategis dapat bergeser (seperti target groundbreaking Walini yang bergeser ke Maret 2027, `SRC-11`). Ide D lebih cocok dijadikan **produk ekspansi Fase 2** atau **modul sub-kontrak** bersama konsultan masterplan multi-sektor yang diperkaya data afiliasi OpenAlex.
 
 ---
