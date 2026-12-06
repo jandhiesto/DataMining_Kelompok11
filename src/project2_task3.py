@@ -36,11 +36,11 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 import pandas as pd
 
-PARQUET_PATH = Path("data/clean_inproceedings.parquet")
+PARQUET_PATH = Path("data/clean_inproceedings_2026_12_01.parquet")
 OUT_DIR = Path("output/project2/task3")
 USD_TO_IDR = 16_000  # Kurs referensi makro untuk menampilkan ekuivalen IDR (asumsi kurs referensi)
 
-SHARED_FILTER = "year <= 2024 and not is_workshop and in_conf_prefix"
+SHARED_FILTER = "2015 <= year <= 2024 and not is_workshop and in_conf_prefix"
 
 IDE_D_CLUSTERS = {
     "AI & Sistem Otonom": ["nips", "icml", "iclr", "aaai", "ijcai", "cvpr", "iccv", "eccv", "acl", "emnlp"],
@@ -171,7 +171,6 @@ def run_dblp_cross_verification(parquet_path: Path) -> Tuple[pd.DataFrame, dict]
     df_all = pd.read_parquet(parquet_path)
     df = df_all.query(SHARED_FILTER).copy()
 
-    long_all = df_all.explode("author_id")[["author_id", "venue_key", "year"]].drop_duplicates()
     long_f = df.explode("author_id")[["author_id", "venue_key", "year"]].drop_duplicates()
     av_f = long_f[["author_id", "venue_key"]].drop_duplicates()
 
@@ -302,11 +301,11 @@ def run_dblp_cross_verification(parquet_path: Path) -> Tuple[pd.DataFrame, dict]
         ("Ide C", "Greedy Max Coverage k=3 (Top 30 2024)",
          f"Greedy {g3_all['greedy_venues']} = {g3_all['greedy_unique_authors']:,} vs Naive {g3_all['naive_venues']} = {g3_all['naive_unique_authors']:,}",
          f"+{g3_all['gain_pct']:.2f}% (+{g3_all['gain_authors']:,} penulis unik)",
-         "Dihitung ulang langsung dari clean_inproceedings.parquet (filter Task 0)"),
+         "Dihitung ulang langsung dari clean_inproceedings_2026_12_01.parquet (filter Task 0)"),
         ("Ide C", "Greedy Max Coverage k=5 (Top 30 2024)",
          f"Greedy {g5_all['greedy_venues']} = {g5_all['greedy_unique_authors']:,} vs Naive {g5_all['naive_venues']} = {g5_all['naive_unique_authors']:,}",
          f"+{g5_all['gain_pct']:.2f}% (+{g5_all['gain_authors']:,} penulis unik)",
-         "Dihitung ulang langsung dari clean_inproceedings.parquet (filter Task 0)"),
+         "Dihitung ulang langsung dari clean_inproceedings_2026_12_01.parquet (filter Task 0)"),
         ("Ide C", "Greedy Max Coverage k=3 (Khusus Klaster AI 2024)",
          f"Greedy {g3_ai['greedy_venues']} = {g3_ai['greedy_unique_authors']:,} vs Naive {g3_ai['naive_venues']} = {g3_ai['naive_unique_authors']:,}",
          f"+{g3_ai['gain_pct']:.2f}% (+{g3_ai['gain_authors']:,} penulis unik)",
@@ -1082,7 +1081,7 @@ def build_excel_workbook(
 
     # --- Sheet 6: Verifikasi Silang DBLP ---
     ws6 = wb.create_sheet("6_Verifikasi_Silang_DBLP")
-    ws6["A1"] = "VERIFIKASI SILANG LANGSUNG DARI data/clean_inproceedings.parquet (FILTER TASK 0)"
+    ws6["A1"] = "VERIFIKASI SILANG LANGSUNG DARI dblp-2026-12-01 (FILTER TASK 0: 2015–2024, MAIN TRACK)"
     ws6["A1"].font = title_font
     ws6.append([])
     ws6.append(list(cv_df.columns))
@@ -1141,10 +1140,23 @@ def write_recommendation_markdown(
     cv_df: pd.DataFrame,
     src_df: pd.DataFrame,
     audit_df: pd.DataFrame,
+    baseline_inputs: dict,
     out_path: Path,
 ) -> None:
     ev_c = ev_sum["Ide C — Konsultasi Sponsorship"]
     ev_d = ev_sum["Ide D — InnoZone Klaster CS"]
+    b_c = baseline_inputs["task1_ide_c_baseline"]
+    b_d = baseline_inputs["task2_ide_d_baseline"]
+    g3 = b_c["greedy_top30_k3"]
+    g5 = b_c["greedy_top30_k5"]
+    p_iclr = b_c["pair_overlaps_2024"]["iclr_nips"]
+    p_cvpr = b_c["pair_overlaps_2024"]["cvpr_eccv"]
+    p_acl = b_c["pair_overlaps_2024"]["acl_emnlp"]
+    cl_ai = b_d["clusters"]["AI & Sistem Otonom"]
+    cl_rob = b_d["clusters"]["Robotika & Kendali"]
+    cl_bio = b_d["clusters"]["Kesehatan & Bio-AI"]
+    cl_cyb = b_d["clusters"]["Siber-Fisik & Keamanan"]
+    lift_ar = b_d["cross_cluster_lift_all_dblp"]["AI & Sistem Otonom <-> Robotika & Kendali"]
 
     dm_lines = "\n".join(
         f"| {r.kode} | {r.kriteria} | {int(r.bobot*100)}% | {int(r.skor_ide_c)} | **{r.tertimbang_ide_c:.2f}** | {int(r.skor_ide_d)} | **{r.tertimbang_ide_d:.2f}** | {r.selisih_c_minus_d:+.2f} |"
@@ -1173,7 +1185,8 @@ def write_recommendation_markdown(
 * **Alternatif C:** Konsultasi Sponsorship Konferensi (`RK-01 / BY-02b`)
 * **Alternatif D:** InnoZone Intelligence — Modul Klaster Ilmu Komputer (`RF-03`)
 
-**Status Data:** Baseline seluruh metrik kunci sudah diverifikasi langsung dari `data/clean_inproceedings.parquet` menggunakan filter bersama **Task 0** (`year <= 2024 and not is_workshop and in_conf_prefix`). Siap di-sinkronkan dengan angka final Task 1 (Anggota 1) dan Task 2 (Anggota 2) pada pukul 14.00 WIB melalui `inputs_task1_task2.json`.
+**Snapshot Resmi Project 2:** **`dblp-2026-12-01`** (`data/clean_inproceedings_2026_12_01.parquet`, cocok 100% pada potongan 2015–2025 = `2.001.785` baris dengan branch `origin/dblp_2026_12_01`).  
+**Status Data:** Baseline seluruh metrik kunci sudah diverifikasi langsung menggunakan filter bersama **Task 0** (`2015 <= year <= 2024 and not is_workshop and in_conf_prefix`). Siap di-sinkronkan dengan angka final Task 1 (Anggota 1) dan Task 2 (Anggota 2) pada pukul 14.00 WIB melalui `inputs_task1_task2.json`.
 
 ---
 
@@ -1231,19 +1244,19 @@ def write_recommendation_markdown(
 
 ---
 
-## 5. Ringkasan Verifikasi Silang Langsung dari `clean_inproceedings.parquet` (Filter Task 0)
+## 5. Ringkasan Verifikasi Silang Langsung dari `dblp-2026-12-01` (Filter Task 0)
 
-Verifikasi independen dijalankan pada `1.691.953` publikasi konferensi utama (`2015–2024`, tanpa workshop, `1.621.838` penulis unik):
+Verifikasi independen dijalankan pada **`{baseline_inputs['dataset_rows_filtered']:,}`** publikasi konferensi utama (`2015–2024`, tanpa workshop, **`{baseline_inputs['unique_authors_filtered']:,}`** penulis unik):
 * **Bukti Kunci Ide C (Optimasi Jangkauan & Redundansi Sponsor 2024):**
   * **Greedy Maximum Coverage vs Naive Top-k (Top 30 konferensi 2024):**
-    * `k = 3`: Memilih 3 konferensi terbesar (`NeurIPS + AAAI + CVPR`) menjangkau `34.089` penulis unik, sedangkan kombinasi optimal Greedy (`NeurIPS + IGARSS + AAAI`) menjangkau `35.753` penulis unik (**`+4,88%`**).
-    * `k = 5`: Naive Top-5 (`46.489`) vs Greedy (`50.153`, **`+7,88%` / `+3.664` penulis unik tambahan** dengan jumlah slot sponsor sama).
-  * **Irisan Audiens Nyata (2024):** `ICLR & NeurIPS` beririsan `3.500` penulis unik (`37,9%` penulis ICLR juga publikasi di NeurIPS pada tahun yang sama; Jaccard `0,1439`); `CVPR & ECCV` beririsan `3.210` penulis (Jaccard `0,1855`); `ACL & EMNLP` beririsan `2.596` penulis (Jaccard `0,1764`).
+    * `k = 3`: Naive Top-3 (`{", ".join(g3["naive_venues"])}`) menjangkau `{g3["naive_unique_authors"]:,}` penulis unik, sedangkan kombinasi optimal Greedy (`{", ".join(g3["greedy_venues"])}`) menjangkau `{g3["greedy_unique_authors"]:,}` penulis unik (**`+{g3["gain_pct"]:.2f}%`** / `+{g3["gain_authors"]:,}` penulis tambahan).
+    * `k = 5`: Naive Top-5 (`{g5["naive_unique_authors"]:,}`) vs Greedy (`{", ".join(g5["greedy_venues"])}` = `{g5["greedy_unique_authors"]:,}`, **`+{g5["gain_pct"]:.2f}%`** / **`+{g5["gain_authors"]:,}` penulis unik tambahan** dengan jumlah slot sponsor sama).
+  * **Irisan Audiens Nyata (2024):** `ICLR & NeurIPS` beririsan `{p_iclr["overlap_authors_2024"]:,}` penulis unik (`{p_iclr["pct_of_first_in_second"]:.1f}%` penulis ICLR juga publikasi di NeurIPS pada tahun yang sama; Jaccard `{p_iclr["jaccard_2024"]:.4f}`); `CVPR & ECCV` beririsan `{p_cvpr["overlap_authors_2024"]:,}` penulis (Jaccard `{p_cvpr["jaccard_2024"]:.4f}`); `ACL & EMNLP` beririsan `{p_acl["overlap_authors_2024"]:,}` penulis (Jaccard `{p_acl["jaccard_2024"]:.4f}`).
 * **Bukti Kunci Ide D (4 Klaster CS 2015–2024):**
-  * **Fase 1:** *AI & Sistem Otonom* tumbuh **`+22,01%` CAGR** (`3.785 -> 22.679` paper; pangsa DBLP melonjak `2,5% -> 11,5%`; `126.771` penulis unik).
-  * **Fase 2:** *Robotika & Kendali* (`+4,35%` CAGR; catatan: `acc` tidak ada di data dan dibuang) & *Kesehatan & Bio-AI* (`+3,69%` CAGR).
-  * **Pertahankan:** *Siber-Fisik & Keamanan* (`+2,20%` CAGR; pangsa `1,9% -> 1,8%`).
-  * **Sinergi Lintas Klaster:** Pasangan tertinggi `AI & Sistem Otonom <-> Robotika & Kendali` (`13.695` penulis bersama; **Lift `2,74`** terhadap semesta penulis DBLP).
+  * **Fase 1:** *AI & Sistem Otonom* tumbuh **`+{cl_ai["cagr_2015_2024_pct"]:.2f}%` CAGR** (`{cl_ai["papers_2015"]:,} -> {cl_ai["papers_2024"]:,}` paper; pangsa DBLP melonjak `{cl_ai["share_dblp_2015_pct"]:.1f}% -> {cl_ai["share_dblp_2024_pct"]:.1f}%`; `{cl_ai["unique_authors_2015_2024"]:,}` penulis unik).
+  * **Fase 2:** *Robotika & Kendali* (`+{cl_rob["cagr_2015_2024_pct"]:.2f}%` CAGR; catatan: `acc` hanya ada pada 2007 & 2011 dan 0 baris di 2015–2026) & *Kesehatan & Bio-AI* (`+{cl_bio["cagr_2015_2024_pct"]:.2f}%` CAGR).
+  * **Pertahankan:** *Siber-Fisik & Keamanan* (`+{cl_cyb["cagr_2015_2024_pct"]:.2f}%` CAGR; pangsa `{cl_cyb["share_dblp_2015_pct"]:.1f}% -> {cl_cyb["share_dblp_2024_pct"]:.1f}%`).
+  * **Sinergi Lintas Klaster:** Pasangan tertinggi `AI & Sistem Otonom <-> Robotika & Kendali` (`{lift_ar["overlap_authors"]:,}` penulis bersama; **Lift `{lift_ar["lift_vs_all_dblp"]:.2f}`** terhadap semesta penulis DBLP).
 
 ---
 
@@ -1286,6 +1299,22 @@ def run_task3(parquet_path: Path = PARQUET_PATH, out_dir: Path = OUT_DIR) -> Non
     print("[Task 3] Running direct cross-verification on clean_inproceedings.parquet ...")
     cv_df, baseline_inputs = run_dblp_cross_verification(parquet_path)
 
+    # Inject live verified metrics into K3 justification strings so decision_matrix.csv & Excel match dblp-2026-12-01
+    b_c = baseline_inputs["task1_ide_c_baseline"]
+    b_d = baseline_inputs["task2_ide_d_baseline"]
+    CRITERIA_SPEC[2]["justifikasi_c"] = (
+        f"Seluruh metrik optimasi portofolio (greedy +{b_c['greedy_top30_k3']['gain_pct']:.2f}% k=3 / "
+        f"+{b_c['greedy_top30_k5']['gain_pct']:.2f}% k=5, Jaccard ICLR–NeurIPS "
+        f"{b_c['pair_overlaps_2024']['iclr_nips']['jaccard_2024']:.4f} di 2024, retensi, CAGR) dihitung langsung dari "
+        f"dblp-2026-12-01; batasan jelas & terukur (penulis != peserta, SRC-06)."
+    )
+    CRITERIA_SPEC[2]["justifikasi_d"] = (
+        f"Tren 4 klaster CS (AI CAGR +{b_d['clusters']['AI & Sistem Otonom']['cagr_2015_2024_pct']:.2f}%, "
+        f"Lift AI-Robotika {b_d['cross_cluster_lift_all_dblp']['AI & Sistem Otonom <-> Robotika & Kendali']['lift_vs_all_dblp']:.2f}) "
+        f"solid dari dblp-2026-12-01, tetapi DBLP hanya mencakup CS (bukan energi/material/pangan), tanpa lokasi/afiliasi Indonesia, "
+        f"dan irisan penulis != kebutuhan gedung bersebelahan."
+    )
+
     src_df = pd.DataFrame(PUBLIC_PRICING_SOURCES)
     audit_df = build_claim_audit()
     rev_df, ev_sum = build_revenue_scenarios()
@@ -1311,6 +1340,7 @@ def run_task3(parquet_path: Path = PARQUET_PATH, out_dir: Path = OUT_DIR) -> Non
     # Write recommendation draft
     write_recommendation_markdown(
         rev_df, ev_sum, dm_df, dm_meta, sens_df, cv_df, src_df, audit_df,
+        baseline_inputs,
         out_dir / "draf_rekomendasi_task3.md",
     )
 

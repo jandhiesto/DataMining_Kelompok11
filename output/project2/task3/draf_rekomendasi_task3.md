@@ -5,7 +5,8 @@
 * **Alternatif C:** Konsultasi Sponsorship Konferensi (`RK-01 / BY-02b`)
 * **Alternatif D:** InnoZone Intelligence — Modul Klaster Ilmu Komputer (`RF-03`)
 
-**Status Data:** Baseline seluruh metrik kunci sudah diverifikasi langsung dari `data/clean_inproceedings.parquet` menggunakan filter bersama **Task 0** (`year <= 2024 and not is_workshop and in_conf_prefix`). Siap di-sinkronkan dengan angka final Task 1 (Anggota 1) dan Task 2 (Anggota 2) pada pukul 14.00 WIB melalui `inputs_task1_task2.json`.
+**Snapshot Resmi Project 2:** **`dblp-2026-12-01`** (`data/clean_inproceedings_2026_12_01.parquet`, cocok 100% pada potongan 2015–2025 = `2.001.785` baris dengan branch `origin/dblp_2026_12_01`).  
+**Status Data:** Baseline seluruh metrik kunci sudah diverifikasi langsung menggunakan filter bersama **Task 0** (`2015 <= year <= 2024 and not is_workshop and in_conf_prefix`). Siap di-sinkronkan dengan angka final Task 1 (Anggota 1) dan Task 2 (Anggota 2) pada pukul 14.00 WIB melalui `inputs_task1_task2.json`.
 
 ---
 
@@ -79,19 +80,19 @@
 
 ---
 
-## 5. Ringkasan Verifikasi Silang Langsung dari `clean_inproceedings.parquet` (Filter Task 0)
+## 5. Ringkasan Verifikasi Silang Langsung dari `dblp-2026-12-01` (Filter Task 0)
 
-Verifikasi independen dijalankan pada `1.691.953` publikasi konferensi utama (`2015–2024`, tanpa workshop, `1.621.838` penulis unik):
+Verifikasi independen dijalankan pada **`1,699,808`** publikasi konferensi utama (`2015–2024`, tanpa workshop, **`1,637,505`** penulis unik):
 * **Bukti Kunci Ide C (Optimasi Jangkauan & Redundansi Sponsor 2024):**
   * **Greedy Maximum Coverage vs Naive Top-k (Top 30 konferensi 2024):**
-    * `k = 3`: Memilih 3 konferensi terbesar (`NeurIPS + AAAI + CVPR`) menjangkau `34.089` penulis unik, sedangkan kombinasi optimal Greedy (`NeurIPS + IGARSS + AAAI`) menjangkau `35.753` penulis unik (**`+4,88%`**).
-    * `k = 5`: Naive Top-5 (`46.489`) vs Greedy (`50.153`, **`+7,88%` / `+3.664` penulis unik tambahan** dengan jumlah slot sponsor sama).
-  * **Irisan Audiens Nyata (2024):** `ICLR & NeurIPS` beririsan `3.500` penulis unik (`37,9%` penulis ICLR juga publikasi di NeurIPS pada tahun yang sama; Jaccard `0,1439`); `CVPR & ECCV` beririsan `3.210` penulis (Jaccard `0,1855`); `ACL & EMNLP` beririsan `2.596` penulis (Jaccard `0,1764`).
+    * `k = 3`: Naive Top-3 (`nips, aaai, cvpr`) menjangkau `34,244` penulis unik, sedangkan kombinasi optimal Greedy (`nips, igarss, aaai`) menjangkau `35,901` penulis unik (**`+4.84%`** / `+1,657` penulis tambahan).
+    * `k = 5`: Naive Top-5 (`46,790`) vs Greedy (`nips, igarss, aaai, icassp, emnlp` = `50,321`, **`+7.55%`** / **`+3,531` penulis unik tambahan** dengan jumlah slot sponsor sama).
+  * **Irisan Audiens Nyata (2024):** `ICLR & NeurIPS` beririsan `3,493` penulis unik (`37.8%` penulis ICLR juga publikasi di NeurIPS pada tahun yang sama; Jaccard `0.1433`); `CVPR & ECCV` beririsan `3,189` penulis (Jaccard `0.1842`); `ACL & EMNLP` beririsan `2,673` penulis (Jaccard `0.1777`).
 * **Bukti Kunci Ide D (4 Klaster CS 2015–2024):**
-  * **Fase 1:** *AI & Sistem Otonom* tumbuh **`+22,01%` CAGR** (`3.785 -> 22.679` paper; pangsa DBLP melonjak `2,5% -> 11,5%`; `126.771` penulis unik).
-  * **Fase 2:** *Robotika & Kendali* (`+4,35%` CAGR; catatan: `acc` tidak ada di data dan dibuang) & *Kesehatan & Bio-AI* (`+3,69%` CAGR).
-  * **Pertahankan:** *Siber-Fisik & Keamanan* (`+2,20%` CAGR; pangsa `1,9% -> 1,8%`).
-  * **Sinergi Lintas Klaster:** Pasangan tertinggi `AI & Sistem Otonom <-> Robotika & Kendali` (`13.695` penulis bersama; **Lift `2,74`** terhadap semesta penulis DBLP).
+  * **Fase 1:** *AI & Sistem Otonom* tumbuh **`+22.07%` CAGR** (`3,785 -> 22,781` paper; pangsa DBLP melonjak `2.5% -> 11.3%`; `127,942` penulis unik).
+  * **Fase 2:** *Robotika & Kendali* (`+4.36%` CAGR; catatan: `acc` hanya ada pada 2007 & 2011 dan 0 baris di 2015–2026) & *Kesehatan & Bio-AI* (`+3.69%` CAGR).
+  * **Pertahankan:** *Siber-Fisik & Keamanan* (`+2.20%` CAGR; pangsa `1.9% -> 1.7%`).
+  * **Sinergi Lintas Klaster:** Pasangan tertinggi `AI & Sistem Otonom <-> Robotika & Kendali` (`13,457` penulis bersama; **Lift `2.69`** terhadap semesta penulis DBLP).
 
 ---
 

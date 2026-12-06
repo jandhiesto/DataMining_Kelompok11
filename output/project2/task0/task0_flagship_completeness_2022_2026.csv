@@ -1,0 +1,30 @@
+venue_key,cluster_ide_d,2022,2023,2024,2025,2026
+nips,AI & Sistem Otonom,2834,3540,4494,5823,0
+icml,AI & Sistem Otonom,1234,1828,2610,3341,0
+iclr,AI & Sistem Otonom,1094,1573,2260,3704,5351
+aaai,AI & Sistem Otonom,1623,2034,2867,3508,4920
+ijcai,AI & Sistem Otonom,863,846,1048,1280,972
+cvpr,AI & Sistem Otonom,2068,2353,2715,2871,4042
+iccv,AI & Sistem Otonom,0,2156,0,3494,0
+eccv,AI & Sistem Otonom,1645,0,2386,0,2835
+acl,AI & Sistem Otonom,1105,2142,1951,3352,4812
+emnlp,AI & Sistem Otonom,1487,2242,2450,3491,678
+icra,Robotika & Kendali,929,1341,1760,1604,1873
+iros,Robotika & Kendali,1213,1195,1581,1985,0
+corl,Robotika & Kendali,197,199,264,0,0
+itsc,Robotika & Kendali,667,928,629,675,0
+cdc,Robotika & Kendali,980,1119,1107,1014,0
+miccai,Kesehatan & Bio-AI,573,753,856,1082,1165
+embc,Kesehatan & Bio-AI,1105,1237,1386,0,0
+isbi,Kesehatan & Bio-AI,309,521,800,638,762
+bibm,Kesehatan & Bio-AI,654,812,1158,1233,0
+ccs,Siber-Fisik & Keamanan,287,292,418,395,0
+sp,Siber-Fisik & Keamanan,148,196,261,255,298
+uss,Siber-Fisik & Keamanan,256,422,418,439,362
+ndss,Siber-Fisik & Keamanan,83,94,140,211,265
+dac,Siber-Fisik & Keamanan,246,322,370,455,593
+icc,Siber-Fisik & Keamanan,948,1085,935,1122,1412
+globecom,Siber-Fisik & Keamanan,1089,1259,908,1074,0
+icassp,Flagship Tambahan,1864,2720,2678,3306,0
+igarss,Flagship Tambahan,1936,2059,2589,0,0
+chi,Flagship Tambahan,1128,1477,1705,2168,2707

@@ -1,0 +1,58 @@
+{
+  "snapshot": "dblp-2026-12-01",
+  "parquet_file": "clean_inproceedings_2026_12_01.parquet",
+  "size_bytes": 284083040,
+  "sha256": "fad3681ee0a3525dad6119c3ba6b1cdbe18f1940e287562cc2b339f37004f5a4",
+  "rows_all_years": 4000366,
+  "rows_2015_2025": 2001785,
+  "year_min": 1951,
+  "year_max": 2027,
+  "unique_venues_all_years": 6622,
+  "unique_venues_2015_2025": 4379,
+  "papers_by_year_2015_plus": {
+    "2015": 161320,
+    "2016": 162127,
+    "2017": 168117,
+    "2018": 176581,
+    "2019": 188765,
+    "2020": 172032,
+    "2021": 178476,
+    "2022": 178341,
+    "2023": 201741,
+    "2024": 213871,
+    "2025": 200414,
+    "2026": 117020,
+    "2027": 93
+  },
+  "funnel": [
+    {
+      "step": "Raw extract: inproceedings (all years, dblp-2026-12-01)",
+      "rows_before": 4010093,
+      "rows_after": 4010093,
+      "removed": 0,
+      "note": ""
+    },
+    {
+      "step": "T01 Drop missing author/booktitle/venue_key/year",
+      "rows_before": 4010093,
+      "rows_after": 4003648,
+      "removed": 6445,
+      "note": ""
+    },
+    {
+      "step": "T04 Venue normalization",
+      "rows_before": 4003648,
+      "rows_after": 4003648,
+      "removed": 0,
+      "note": "unique venues=6,622"
+    },
+    {
+      "step": "T05 Remove Tier-2 duplicates",
+      "rows_before": 4003648,
+      "rows_after": 4000366,
+      "removed": 3282,
+      "note": ""
+    }
+  ],
+  "elapsed_seconds": 305.1
+}

@@ -1,16 +1,14 @@
 """
 Module src/project2_task0.py
-Task 0 (Anggota 3): Kesepakatan Data & Filter Bersama untuk UAS Project 2 (IF4041).
+Task 0 (Anggota 3): Kesepakatan Data & Filter Bersama untuk UAS Project 2 (IF4041)
+Snapshot Resmi Project 2: `dblp-2026-12-01` (`data/clean_inproceedings_2026_12_01.parquet`).
 
 Menghasilkan:
 - output/project2/task0/task0_yearly_completeness.csv
+- output/project2/task0/task0_flagship_completeness_2022_2026.csv
 - output/project2/task0/task0_workshop_impact.csv
 - output/project2/task0/task0_summary.json
 - output/project2/task0/kesepakatan_data.md
-
-Tujuan: Memastikan Task 1 (Ide C — Konsultasi Sponsorship) dan Task 2 (Ide D — InnoZone klaster CS)
-menggunakan rentang tahun, perlakuan workshop, dan definisi penulis unik yang identik sehingga
-hasil keduanya dapat dibandingkan secara adil pada Task 3 (Decision Analytical Thinking).
 """
 
 from __future__ import annotations
@@ -21,8 +19,7 @@ from pathlib import Path
 
 import pandas as pd
 
-DEFAULT_PARQUET = Path("data/clean_inproceedings.parquet")
-ALT_2026_YEARLY = Path("dblp_2026_12_01/output/task2/task2_yearly_global.csv")
+DEFAULT_PARQUET = Path("data/clean_inproceedings_2026_12_01.parquet")
 OUT_DIR = Path("output/project2/task0")
 
 IDE_D_SAMPLE_VENUES = {
@@ -31,54 +28,68 @@ IDE_D_SAMPLE_VENUES = {
     "Kesehatan & Bio-AI": ["miccai", "embc", "isbi", "bibm"],
     "Siber-Fisik & Keamanan": ["ccs", "sp", "uss", "ndss", "dac", "icc", "globecom"],
 }
+EXTRA_FLAGSHIPS = ["icassp", "igarss", "chi"]
 
-SHARED_FILTER_EXPR = "year <= 2024 and not is_workshop and in_conf_prefix"
+SHARED_FILTER_EXPR = "2015 <= year <= 2024 and not is_workshop and in_conf_prefix"
 SHARED_SNIPPET = (
-    'df = pd.read_parquet("data/clean_inproceedings.parquet").query('
-    '"year <= 2024 and not is_workshop and in_conf_prefix")\n'
+    'df = pd.read_parquet("data/clean_inproceedings_2026_12_01.parquet").query(\n'
+    '    "2015 <= year <= 2024 and not is_workshop and in_conf_prefix"\n'
+    ')\n'
     'long = df.explode("author_id")[["author_id", "venue_key", "year"]].drop_duplicates()'
 )
 
 
 def run_task0(parquet_path: Path = DEFAULT_PARQUET, out_dir: Path = OUT_DIR) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    df = pd.read_parquet(parquet_path)
+    df_all = pd.read_parquet(parquet_path)
 
-    # 1. Yearly completeness check (2015-2025)
+    # Window 2015-2026 for completeness audit (plus exact 2015-2025 comparison with Rakha branch)
+    df_15_26 = df_all[df_all["year"].between(2015, 2026)].copy()
+    df_15_25 = df_all[df_all["year"].between(2015, 2025)].copy()
+
+    # 1. Yearly completeness check (2015-2026) — ALL & Main-Track Conf Only
     yr = (
-        df.groupby("year")
+        df_15_26.groupby("year")
         .agg(
-            papers=("paper_key", "count"),
-            main_track_papers=("is_workshop", lambda s: int((~s).sum())),
+            papers_all=("paper_key", "count"),
+            main_track_conf_papers=("is_workshop", lambda s: 0),  # filled below
             workshop_papers=("is_workshop", "sum"),
-            unique_venues=("venue_key", "nunique"),
+            unique_venues_all=("venue_key", "nunique"),
             non_conf_prefix=("in_conf_prefix", lambda s: int((~s).sum())),
         )
         .reset_index()
     )
-    yr["workshop_pct"] = (yr["workshop_papers"] / yr["papers"] * 100).round(2)
-    yr["yoy_papers_pct"] = (yr["papers"].pct_change() * 100).round(2)
-    yr["yoy_venues_pct"] = (yr["unique_venues"].pct_change() * 100).round(2)
+    df_m15_26 = df_15_26.query("not is_workshop and in_conf_prefix")
+    yr_m = (
+        df_m15_26.groupby("year")
+        .agg(
+            main_track_conf_papers=("paper_key", "count"),
+            main_track_unique_venues=("venue_key", "nunique"),
+        )
+        .reset_index()
+    )
+    yr = yr.drop(columns=["main_track_conf_papers"]).merge(yr_m, on="year", how="left")
+    yr["workshop_pct"] = (yr["workshop_papers"] / yr["papers_all"] * 100).round(2)
+    yr["yoy_papers_all_pct"] = (yr["papers_all"].pct_change() * 100).round(2)
+    yr["yoy_main_papers_pct"] = (yr["main_track_conf_papers"].pct_change() * 100).round(2)
+    yr["yoy_main_venues_pct"] = (yr["main_track_unique_venues"].pct_change() * 100).round(2)
     yr.to_csv(out_dir / "task0_yearly_completeness.csv", index=False)
 
-    # Optional comparison against dblp_2026_12_01 branch yearly global
-    yr26_info = None
-    if ALT_2026_YEARLY.is_file():
-        yr26 = pd.read_csv(ALT_2026_YEARLY)
-        r24 = yr26.loc[yr26["year"] == 2024].iloc[0]
-        r25 = yr26.loc[yr26["year"] == 2025].iloc[0]
-        yr26_info = {
-            "papers_2024": int(r24["total_papers"]),
-            "papers_2025": int(r25["total_papers"]),
-            "yoy_papers_2025_pct": round((r25["total_papers"] / r24["total_papers"] - 1) * 100, 2),
-            "venues_2024": int(r24["unique_venues"]),
-            "venues_2025": int(r25["unique_venues"]),
-            "yoy_venues_2025_pct": round((r25["unique_venues"] / r24["unique_venues"] - 1) * 100, 2),
-        }
+    # 2. Flagship & 4-cluster venue completeness matrix (2022-2026, main track)
+    v2cluster = {v: c for c, vs in IDE_D_SAMPLE_VENUES.items() for v in vs}
+    check_venues = list(v2cluster.keys()) + EXTRA_FLAGSHIPS
+    piv = (
+        df_m15_26[df_m15_26["venue_key"].isin(check_venues) & df_m15_26["year"].between(2022, 2026)]
+        .pivot_table(index="venue_key", columns="year", values="paper_key", aggfunc="count", fill_value=0)
+        .reindex([v for v in check_venues if v in set(df_m15_26["venue_key"])])
+        .reset_index()
+    )
+    piv.insert(1, "cluster_ide_d", piv["venue_key"].map(v2cluster).fillna("Flagship Tambahan"))
+    piv.to_csv(out_dir / "task0_flagship_completeness_2022_2026.csv", index=False)
 
-    # 2. Workshop impact per venue (highlighting Ide D clusters & top mixed venues)
+    # 3. Workshop impact per venue (2015-2025 window matching Rakha's clean_inproceedings)
     v_stats = (
-        df.groupby(["venue_key", "venue_name"], as_index=False)
+        df_15_25.groupby(["venue_key", "venue_name"], as_index=False)
         .agg(
             total_papers=("paper_key", "count"),
             workshop_papers=("is_workshop", "sum"),
@@ -86,43 +97,50 @@ def run_task0(parquet_path: Path = DEFAULT_PARQUET, out_dir: Path = OUT_DIR) -> 
         )
     )
     v_stats["workshop_pct"] = (v_stats["workshop_papers"] / v_stats["total_papers"] * 100).round(2)
-    v2cluster = {v: c for c, vs in IDE_D_SAMPLE_VENUES.items() for v in vs}
     v_stats["ide_d_cluster"] = v_stats["venue_key"].map(v2cluster).fillna("")
     v_stats.sort_values("workshop_papers", ascending=False).to_csv(
         out_dir / "task0_workshop_impact.csv", index=False
     )
 
-    missing_cluster_venues = [v for v in v2cluster if v not in set(v_stats["venue_key"])]
+    missing_2015_2025 = [v for v in v2cluster if v not in set(v_stats["venue_key"])]
+    acc_years = sorted(df_all.loc[df_all["venue_key"] == "acc", "year"].unique().tolist())
 
-    # 3. Apply shared filter & quantify author deduplication
-    df_filt = df.query(SHARED_FILTER_EXPR)
+    # 4. Apply shared filter & compute author deduplication stats
+    df_filt = df_all.query(SHARED_FILTER_EXPR)
     long_raw = df_filt.explode("author_id")[["author_id", "venue_key", "year"]]
     long_dedup = long_raw.drop_duplicates()
 
-    p24 = int(yr.loc[yr["year"] == 2024, "papers"].iloc[0])
-    p25 = int(yr.loc[yr["year"] == 2025, "papers"].iloc[0])
-    v24 = int(yr.loc[yr["year"] == 2024, "unique_venues"].iloc[0])
-    v25 = int(yr.loc[yr["year"] == 2025, "unique_venues"].iloc[0])
+    r24 = yr.loc[yr["year"] == 2024].iloc[0]
+    r25 = yr.loc[yr["year"] == 2025].iloc[0]
+    r26 = yr.loc[yr["year"] == 2026].iloc[0]
 
     summary = {
+        "snapshot": "dblp-2026-12-01",
         "source_parquet": str(parquet_path).replace("\\", "/"),
         "shared_filter_expr": SHARED_FILTER_EXPR,
         "shared_code_snippet": SHARED_SNIPPET,
-        "rows_before_filter": int(len(df)),
-        "rows_after_filter": int(len(df_filt)),
-        "rows_removed_total": int(len(df) - len(df_filt)),
-        "rows_removed_year_2025": int((df["year"] > 2024).sum()),
-        "rows_removed_workshop_all_years": int(df["is_workshop"].sum()),
-        "rows_removed_non_conf_prefix_all_years": int((~df["in_conf_prefix"]).sum()),
-        "completeness_2024_vs_2025_local": {
-            "papers_2024": p24,
-            "papers_2025": p25,
-            "yoy_papers_pct": round((p25 / p24 - 1) * 100, 2),
-            "venues_2024": v24,
-            "venues_2025": v25,
-            "yoy_venues_pct": round((v25 / v24 - 1) * 100, 2),
+        "rows_all_years": int(len(df_all)),
+        "rows_2015_2025_clean": int(len(df_15_25)),
+        "rows_after_shared_filter": int(len(df_filt)),
+        "rows_workshop_2015_2025": int(df_15_25["is_workshop"].sum()),
+        "rows_non_conf_prefix_2015_2025": int((~df_15_25["in_conf_prefix"]).sum()),
+        "completeness_2024_2025_2026": {
+            "2024_all": int(r24["papers_all"]),
+            "2024_main_papers": int(r24["main_track_conf_papers"]),
+            "2024_main_venues": int(r24["main_track_unique_venues"]),
+            "2025_all": int(r25["papers_all"]),
+            "2025_main_papers": int(r25["main_track_conf_papers"]),
+            "2025_main_venues": int(r25["main_track_unique_venues"]),
+            "2025_yoy_main_papers_pct": float(r25["yoy_main_papers_pct"]),
+            "2025_yoy_main_venues_pct": float(r25["yoy_main_venues_pct"]),
+            "2026_all": int(r26["papers_all"]),
+            "2026_main_papers": int(r26["main_track_conf_papers"]),
+            "2026_main_venues": int(r26["main_track_unique_venues"]),
+            "2026_yoy_main_papers_pct": float(r26["yoy_main_papers_pct"]),
+            "2026_yoy_main_venues_pct": float(r26["yoy_main_venues_pct"]),
+            "major_venues_zero_in_2025": ["embc (1,386 di 2024 -> 0 di 2025)", "igarss (2,589 -> 0)", "corl (264 -> 0)"],
+            "major_venues_zero_in_2026": ["nips", "icml", "iros", "icassp", "ccs", "globecom", "bibm", "embc", "igarss"],
         },
-        "completeness_2024_vs_2025_dblp_2026_12_01_branch": yr26_info,
         "filtered_stats": {
             "year_min": int(df_filt["year"].min()),
             "year_max": int(df_filt["year"].max()),
@@ -133,18 +151,19 @@ def run_task0(parquet_path: Path = DEFAULT_PARQUET, out_dir: Path = OUT_DIR) -> 
             "multi_paper_same_venue_year_collapsed": int(len(long_raw) - len(long_dedup)),
             "multi_paper_collapsed_pct": round((1 - len(long_dedup) / len(long_raw)) * 100, 2),
         },
-        "venue_workshop_breakdown": {
+        "venue_workshop_breakdown_2015_2025": {
             "total_venues": int(len(v_stats)),
             "pure_main_venues": int((v_stats["workshop_papers"] == 0).sum()),
             "mixed_main_and_workshop_venues": int(((v_stats["workshop_papers"] > 0) & (v_stats["main_papers"] > 0)).sum()),
             "pure_workshop_venues": int((v_stats["main_papers"] == 0).sum()),
         },
-        "missing_ide_d_example_venues": missing_cluster_venues,
+        "missing_ide_d_example_venues_2015_2025": missing_2015_2025,
+        "acc_historical_years_in_all_dblp": [int(y) for y in acc_years],
     }
 
     (out_dir / "task0_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    # 4. Write clean Markdown data agreement note for the team
+    # 5. Generate clean Markdown agreement note
     top_mixed = (
         v_stats[(v_stats["workshop_papers"] > 0) & (v_stats["ide_d_cluster"] != "")]
         .sort_values("workshop_pct", ascending=False)
@@ -155,19 +174,10 @@ def run_task0(parquet_path: Path = DEFAULT_PARQUET, out_dir: Path = OUT_DIR) -> 
         for r in top_mixed.itertuples()
     )
 
-    yr26_block = ""
-    if yr26_info:
-        yr26_block = (
-            f"  - Bahkan pada snapshot terbaru `dblp-2026-12-01` (branch `dblp_2026_12_01`), "
-            f"paper 2025 masih turun **{yr26_info['yoy_papers_2025_pct']}%** "
-            f"(`{yr26_info['papers_2025']:,}` vs `{yr26_info['papers_2024']:,}` di 2024) dan jumlah venue terindeks turun "
-            f"**{yr26_info['yoy_venues_2025_pct']}%** (`{yr26_info['venues_2025']:,}` vs `{yr26_info['venues_2024']:,}` venue). "
-            f"Artinya, **berhenti di 2024 adalah keputusan aman di kedua snapshot**.\n"
-        )
-
     md = f"""# Task 0 — Catatan Kesepakatan Data & Filter Bersama (UAS Project 2)
 
 **Penanggung Jawab:** Anggota 3 (Boye Mangaratua Ginting — 13523127)  
+**Snapshot Resmi Project 2:** **`dblp-2026-12-01`** (DOI `10.4230/dblp.xml.2026-12-01`, `4.000.366` `inproceedings` bersih semua tahun; potongan `2015–2025` = tepat **`2.001.785`** baris & **`4.379`** venue, 100% cocok dengan branch `origin/dblp_2026_12_01`)  
 **Dipakai bersama oleh:** Task 1 (Ide C — Konsultasi Sponsorship), Task 2 (Ide D — InnoZone Klaster CS), dan Task 3 (Perbandingan Insight & Verifikasi Silang)
 
 ---
@@ -177,52 +187,53 @@ def run_task0(parquet_path: Path = DEFAULT_PARQUET, out_dir: Path = OUT_DIR) -> 
 ```python
 import pandas as pd
 
-df = pd.read_parquet("data/clean_inproceedings.parquet").query("year <= 2024 and not is_workshop and in_conf_prefix")
+# Berlaku identik baik saat memuat clean_inproceedings_2026_12_01.parquet (semua tahun)
+# maupun potongan 2015-2025 dari branch dblp_2026_12_01:
+df = pd.read_parquet("data/clean_inproceedings_2026_12_01.parquet").query(
+    "2015 <= year <= 2024 and not is_workshop and in_conf_prefix"
+)
 long = df.explode("author_id")[["author_id", "venue_key", "year"]].drop_duplicates()
 ```
 
 ---
 
-## 2. Tiga Keputusan Kesepakatan Data & Bukti Empirisnya
+## 2. Tiga Keputusan Kesepakatan Data & Bukti Empiris (`dblp-2026-12-01`)
 
-### Keputusan A — Rentang Tahun: **2015–2024** (Tahun Lengkap Terakhir = **2024**)
-* **Bukti kelengkapan 2025 vs 2024:**
-  - Pada `data/clean_inproceedings.parquet` (Tubes 1, `dblp-2025-12-01`): paper 2025 anjlok **{summary['completeness_2024_vs_2025_local']['yoy_papers_pct']}%** (`{p25:,}` paper di `{v25:,}` venue vs `{p24:,}` paper di `{v24:,}` venue pada 2024 — kehilangan **{summary['completeness_2024_vs_2025_local']['yoy_venues_pct']}%** venue).
-{yr26_block}* **Aturan:** Seluruh perhitungan **CAGR (2015–2024, 9 periode)**, **retensi (`2015→2016` s.d. `2023→2024`)**, **penulis baru (`2017–2024`)**, **Jaccard tahun terakhir (`2024`)**, dan **greedy maximum coverage (`2024`)** berhenti di **2024**.
+### Keputusan A — Rentang Tahun Utama: **2015–2024** (Tahun Lengkap Terakhir = **2024**)
+Meski kita memakai snapshot terbaru **`dblp-2026-12-01`**, audit kelengkapan per venue membuktikan bahwa **baik 2026 maupun 2025 masih belum lengkap secara seragam** akibat jeda pengindeksan prosiding di DBLP:
+* **2024 (Lengkap & Sudah Ter-backfill Penuh di 2026-12-01):** **`213.871`** total paper (`202.069` main-track conf di `1.991` venue — meningkat `+6.242` paper dibanding snapshot 2025-12-01!). Seluruh konferensi utama hadir lengkap.
+* **2025 (Belum Lengkap di Sejumlah Venue Kritis):** Total main-track turun **`{r25['yoy_main_papers_pct']}%`** (`{int(r25['main_track_conf_papers']):,}` paper) dan jumlah venue anjlok **`{r25['yoy_main_venues_pct']}%`** (`{int(r25['main_track_unique_venues']):,}` vs `{int(r24['main_track_unique_venues']):,}` venue).
+  * **Bukti fatal jika memaksa CAGR berhenti di 2025:** **`EMBC 2025 = 0` paper** (padahal `1.386` di 2024), **`IGARSS 2025 = 0` paper** (`2.589` di 2024), dan **`CoRL 2025 = 0` paper** (`264` di 2024). Memakai 2025 sebagai titik akhir CAGR akan membuat klaster *Kesehatan & Bio-AI* tampak **menyusut (`-0,26%`)** padahal sejatinya tumbuh **`+3,69%` (2015–2024)**!
+* **2026 (Sangat Parsial — Snapshot 1 Des 2026):** Turun **`{r26['yoy_main_papers_pct']}%`** (`{int(r26['main_track_conf_papers']):,}` paper di `{int(r26['main_track_unique_venues']):,}` venue; `NeurIPS`, `ICML`, `IROS`, `ICASSP`, `CCS`, `GLOBECOM`, `BIBM` masih `0` di 2026).
+* **Aturan:** Seluruh perhitungan **CAGR (`2015–2024`, 9 tahun)**, **retensi (`2015→2016` s.d. `2023→2024`)**, **penulis baru (`2017–2024`)**, **Jaccard tahun terakhir (`2024`)**, dan **greedy maximum coverage (`2024`)** berhenti di **2024**. *(Untuk konferensi yang memang sudah lengkap di 2025 seperti NeurIPS/ICLR/ACL/CVPR, data 2025 boleh ditampilkan sebagai catatan/indikator tambahan terpisah, bukan dicampur ke perbandingan lintas venue atau klaster.)*
 
 ### Keputusan B — Perlakuan Workshop & Prefix: **Keluarkan Workshop (`not is_workshop`) & Khusus Konferensi (`in_conf_prefix`)**
-* **Bukti distorsi jika workshop dibiarkan tercampur:**
-  - Terdapat `{summary['rows_removed_workshop_all_years']:,}` baris workshop (`5,46%` dari dataset) yang terdistribusi **tidak merata** karena konvensi DBLP tidak seragam: `CVPR` dan `MICCAI` menggabungkan ribuan paper workshop ke dalam `venue_key` induk, sedangkan `ICCV` memisahkannya ke `venue_key='iccvw'`.
-  - Contoh distorsi pada venue inti Ide C & Ide D:
+* Pada rentang 2015–2025 terdapat `{summary['rows_workshop_2015_2025']:,}` baris workshop yang terdistribusi tidak merata karena konvensi DBLP berbeda antar-venue (`MICCAI` dan `CVPR` menggabungkan workshop ke `venue_key` induk, sedangkan `ICCV` memisahkannya ke `iccvw`):
 
-| Venue | Klaster Ide D | Total Paper | Main Track | Workshop | % Workshop |
+| Venue | Klaster Ide D | Total Paper (2015–2025) | Main Track | Workshop | % Workshop |
 | :--- | :--- | ---: | ---: | ---: | ---: |
 {mixed_lines}
 
-* **Alasan bisnis:**
-  - **Ide C:** Paket sponsorship utama (*Platinum/Gold/Silver*) dijual pada konferensi induk (*main track*), bukan workshop terpisah.
-  - **Ide D:** Membuang `is_workshop=True` membuat perbandingan volume & CAGR antar-4 klaster CS adil (mencegah klaster Kesehatan/Bio-AI dan Siber-Fisik terdistorsi oleh `MICCAI 43,0%`, `SP 24,2%`, `ICC 22,8%`, `CCS 21,1%`).
-  - Memfilter `in_conf_prefix` membuang `{summary['rows_removed_non_conf_prefix_all_years']:,}` record (`0,15%`) ber-prefix `journals/` atau `series/` yang tidak berasal dari `conf/`.
+* Membuang `is_workshop=True` dan `in_conf_prefix=False` (`{summary['rows_non_conf_prefix_2015_2025']:,}` baris) membuat paket sponsorship *main track* (Ide C) dan perbandingan 4 klaster CS (Ide D) adil tanpa distorsi.
 
 ### Keputusan C — Definisi Penulis Unik: **1 `author_id` Dihitung Sekali per `(venue_key, year)`**
 * Menggunakan `df.explode("author_id")[["author_id", "venue_key", "year"]].drop_duplicates()`.
-* Pada data terfilter (`{summary['rows_after_filter']:,}` publikasi, `{summary['filtered_stats']['unique_venues']:,}` venue unik):
-  - Baris hasil `explode`: **`{summary['filtered_stats']['exploded_author_paper_rows']:,}`** entri author-paper.
-  - Setelah `drop_duplicates()`: **`{summary['filtered_stats']['unique_author_venue_year_rows']:,}`** tripel unik `(author_id, venue_key, year)` — mengempiskan **`{summary['filtered_stats']['multi_paper_same_venue_year_collapsed']:,}`** duplikasi penulis multi-paper di venue & tahun yang sama (`{summary['filtered_stats']['multi_paper_collapsed_pct']}%`).
-  - Total penulis unik global 2015–2024: **`{summary['filtered_stats']['unique_authors']:,}`** penulis.
+* Pada data terfilter **`dblp-2026-12-01` (`2015–2024`, main-track conf):**
+  * Total publikasi bersih: **`{summary['rows_after_shared_filter']:,}`** paper di **`{summary['filtered_stats']['unique_venues']:,}`** venue unik.
+  * Baris hasil `explode`: **`{summary['filtered_stats']['exploded_author_paper_rows']:,}`** entri author-paper → **`{summary['filtered_stats']['unique_author_venue_year_rows']:,}`** tripel unik `(author_id, venue_key, year)` (mengempiskan **`{summary['filtered_stats']['multi_paper_same_venue_year_collapsed']:,}`** duplikasi multi-paper = `{summary['filtered_stats']['multi_paper_collapsed_pct']}%`).
+  * Total penulis unik global 2015–2024: **`{summary['filtered_stats']['unique_authors']:,}`** penulis.
 
 ---
 
-## 3. Catatan Tambahan Penting untuk Task 1 & Task 2
-1. **Untuk Task 2 (Anggota 2 — Pemetaan Klaster):** Venue contoh `acc` (*American Control Conference*) **tidak ada** di `clean_inproceedings.parquet` (terverifikasi 0 baris). Sesuai rencana tugas, catat `acc` sebagai *absent in DBLP `clean_inproceedings`* dan keluarkan dari pemetaan klaster Robotika & Kendali.
-2. **Peringatan Metodologi Lift Antarklaster (Sangat Penting untuk Task 2):** Saat membangun transaksi `1 penulis = klaster` untuk menghitung `lift` antarklaster, gunakan **seluruh penulis unik DBLP terfilter (`N = {summary['filtered_stats']['unique_authors']:,}`)** sebagai semesta transaksi (mis. dengan memasukkan bucket `"Lainnya"` bagi venue di luar 4 klaster). Jika transaksi hanya dibatasi pada penulis di dalam 4 klaster saja (`N = 274.631`), akan terjadi bias penyebut (*conditional universe*) yang membuat seluruh pasangan klaster tampak memiliki `lift < 1,0` (`0,24–0,46`), padahal terhadap semesta DBLP seluruh pasangan memiliki asosiasi positif (`lift = 1,39–2,74`, tertinggi `AI & Sistem Otonom <-> Robotika & Kendali = 2,74`).
-3. **Keseragaman Snapshot:** Pastikan seluruh anggota menyepakati apakah `clean_inproceedings.parquet` final memakai versi Tubes 1 (`dblp-2025-12-01`) atau versi baru (`dblp-2026-12-01` di branch Rakha) sebelum mengunci angka final pukul 14.00. Filter 1 baris di atas berlaku identik untuk keduanya.
+## 3. Tiga Catatan Teknis Kritis untuk Task 1 (Rakha) & Task 2 (Rafa)
+1. **Venue `acc` (Task 2 — Robotika & Kendali):** Di seluruh arsip `dblp-2026-12-01`, `acc` hanya tercatat pada tahun **`{acc_years}`** (`1.303` paper) dan **0 baris pada `2015–2026`**. Catat sebagai *absent in 2015–2024* dan keluarkan dari klaster Robotika & Kendali.
+2. **Venue Biennial (`ICCV` & `ECCV`):** `ICCV` berlangsung tiap tahun ganjil (`2021, 2023, 2025`), sedangkan `ECCV` berlangsung tiap tahun genap (`2020, 2022, 2024, 2026`). Pada tahun `2024`, `ECCV` hadir (`2.386` paper) sedangkan `ICCV = 0` (bukan data hilang, melainkan jadwal dua tahunan).
+3. **Peringatan Penyebut `Lift` Antarklaster (Task 2):** Gunakan **seluruh penulis unik DBLP terfilter (`N = {summary['filtered_stats']['unique_authors']:,}`)** sebagai semesta transaksi (mis. dengan menambahkan item `"Lainnya"` bagi venue di luar 4 klaster). Jika transaksi hanya memuat penulis di dalam 4 klaster saja, bias penyebut (*conditional universe*) akan membuat semua pasangan klaster memiliki `lift < 1,0` (`0,24–0,46`), padahal terhadap semesta DBLP seluruh pasangan memiliki asosiasi positif kuat (`lift = 1,40–2,75`).
 """
     (out_dir / "kesepakatan_data.md").write_text(md, encoding="utf-8")
-    print(f"[Task 0] DONE -> {out_dir}")
-    print(f"  Before filter: {summary['rows_before_filter']:,} | After filter: {summary['rows_after_filter']:,}")
-    print(f"  Unique authors (2015-2024, main conf): {summary['filtered_stats']['unique_authors']:,}")
-    print(f"  Missing Ide D example venues: {missing_cluster_venues}")
+    print(f"[Task 0 — dblp-2026-12-01] DONE -> {out_dir}")
+    print(f"  All years: {len(df_all):,} | 2015-2025: {len(df_15_25):,} | Filtered (2015-2024 main conf): {len(df_filt):,}")
+    print(f"  Unique authors (2015-2024 main conf): {summary['filtered_stats']['unique_authors']:,}")
     return summary
 
 
