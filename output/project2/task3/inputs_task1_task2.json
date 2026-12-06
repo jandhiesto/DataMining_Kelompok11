@@ -1,0 +1,245 @@
+{
+  "status": "baseline_verified_from_task0_filter (siap di-update dengan angka final Task 1 & 2 pukul 14.00)",
+  "shared_filter": "year <= 2024 and not is_workshop and in_conf_prefix",
+  "dataset_rows_filtered": 1691953,
+  "unique_authors_filtered": 1621838,
+  "task1_ide_c_baseline": {
+    "greedy_top30_k3": {
+      "k": 3,
+      "naive_venues": [
+        "nips",
+        "aaai",
+        "cvpr"
+      ],
+      "naive_unique_authors": 34089,
+      "greedy_venues": [
+        "nips",
+        "igarss",
+        "aaai"
+      ],
+      "greedy_unique_authors": 35753,
+      "gain_authors": 1664,
+      "gain_pct": 4.88
+    },
+    "greedy_top30_k5": {
+      "k": 5,
+      "naive_venues": [
+        "nips",
+        "aaai",
+        "cvpr",
+        "icassp",
+        "icml"
+      ],
+      "naive_unique_authors": 46489,
+      "greedy_venues": [
+        "nips",
+        "igarss",
+        "aaai",
+        "icassp",
+        "icccnt"
+      ],
+      "greedy_unique_authors": 50153,
+      "gain_authors": 3664,
+      "gain_pct": 7.88
+    },
+    "greedy_ai_cluster_k3": {
+      "k": 3,
+      "naive_venues": [
+        "nips",
+        "aaai",
+        "cvpr"
+      ],
+      "naive_unique_authors": 34089,
+      "greedy_venues": [
+        "nips",
+        "aaai",
+        "emnlp"
+      ],
+      "greedy_unique_authors": 34285,
+      "gain_authors": 196,
+      "gain_pct": 0.57
+    },
+    "pair_overlaps_2024": {
+      "iclr_nips": {
+        "overlap_authors_2024": 3500,
+        "jaccard_2024": 0.1439,
+        "pct_of_first_in_second": 37.89
+      },
+      "icml_nips": {
+        "overlap_authors_2024": 3710,
+        "jaccard_2024": 0.1485,
+        "pct_of_first_in_second": 36.74
+      },
+      "cvpr_eccv": {
+        "overlap_authors_2024": 3210,
+        "jaccard_2024": 0.1855,
+        "pct_of_first_in_second": 29.8
+      },
+      "acl_emnlp": {
+        "overlap_authors_2024": 2596,
+        "jaccard_2024": 0.1764,
+        "pct_of_first_in_second": 33.83
+      },
+      "icra_iros": {
+        "overlap_authors_2024": 1416,
+        "jaccard_2024": 0.1206,
+        "pct_of_first_in_second": 20.45
+      }
+    },
+    "flagship_metrics": {
+      "nips": {
+        "papers_2015": 403,
+        "papers_2024": 4494,
+        "cagr_2015_2024_pct": 30.73,
+        "unique_authors_2024": 18590,
+        "retention_2023_2024_pct": 36.45,
+        "new_author_share_2024_pct": 58.47
+      },
+      "aaai": {
+        "papers_2015": 673,
+        "papers_2024": 2867,
+        "cagr_2015_2024_pct": 17.47,
+        "unique_authors_2024": 11260,
+        "retention_2023_2024_pct": 26.94,
+        "new_author_share_2024_pct": 62.3
+      },
+      "cvpr": {
+        "papers_2015": 601,
+        "papers_2024": 2715,
+        "cagr_2015_2024_pct": 18.24,
+        "unique_authors_2024": 10771,
+        "retention_2023_2024_pct": 37.68,
+        "new_author_share_2024_pct": 50.64
+      },
+      "icml": {
+        "papers_2015": 270,
+        "papers_2024": 2610,
+        "cagr_2015_2024_pct": 28.67,
+        "unique_authors_2024": 10098,
+        "retention_2023_2024_pct": 35.1,
+        "new_author_share_2024_pct": 63.17
+      },
+      "iclr": {
+        "papers_2015": 0,
+        "papers_2024": 2260,
+        "cagr_2015_2024_pct": null,
+        "unique_authors_2024": 9238,
+        "retention_2023_2024_pct": 33.47,
+        "new_author_share_2024_pct": 65.46
+      },
+      "acl": {
+        "papers_2015": 351,
+        "papers_2024": 1907,
+        "cagr_2015_2024_pct": 20.69,
+        "unique_authors_2024": 7674,
+        "retention_2023_2024_pct": 30.69,
+        "new_author_share_2024_pct": 59.36
+      },
+      "emnlp": {
+        "papers_2015": 312,
+        "papers_2024": 2392,
+        "cagr_2015_2024_pct": 25.4,
+        "unique_authors_2024": 9639,
+        "retention_2023_2024_pct": 32.95,
+        "new_author_share_2024_pct": 60.73
+      },
+      "icra": {
+        "papers_2015": 940,
+        "papers_2024": 1760,
+        "cagr_2015_2024_pct": 7.22,
+        "unique_authors_2024": 6924,
+        "retention_2023_2024_pct": 29.52,
+        "new_author_share_2024_pct": 61.16
+      }
+    }
+  },
+  "task2_ide_d_baseline": {
+    "clusters": {
+      "AI & Sistem Otonom": {
+        "n_venues_found": 10,
+        "total_papers_2015_2024": 107962,
+        "papers_2015": 3785,
+        "papers_2024": 22679,
+        "share_dblp_2015_pct": 2.49,
+        "share_dblp_2024_pct": 11.54,
+        "cagr_2015_2024_pct": 22.01,
+        "unique_authors_2015_2024": 126771,
+        "prioritas_fase": "Fase 1 (Volume Besar & Tumbuh Cepat)"
+      },
+      "Robotika & Kendali": {
+        "n_venues_found": 5,
+        "total_papers_2015_2024": 39405,
+        "papers_2015": 3638,
+        "papers_2024": 5338,
+        "share_dblp_2015_pct": 2.39,
+        "share_dblp_2024_pct": 2.72,
+        "cagr_2015_2024_pct": 4.35,
+        "unique_authors_2015_2024": 63938,
+        "prioritas_fase": "Fase 2 (Tumbuh Moderat / Pendukung)"
+      },
+      "Kesehatan & Bio-AI": {
+        "n_venues_found": 4,
+        "total_papers_2015_2024": 29791,
+        "papers_2015": 3031,
+        "papers_2024": 4200,
+        "share_dblp_2015_pct": 1.99,
+        "share_dblp_2024_pct": 2.14,
+        "cagr_2015_2024_pct": 3.69,
+        "unique_authors_2015_2024": 73655,
+        "prioritas_fase": "Fase 2 (Tumbuh Moderat / Pendukung)"
+      },
+      "Siber-Fisik & Keamanan": {
+        "n_venues_found": 7,
+        "total_papers_2015_2024": 29148,
+        "papers_2015": 2837,
+        "papers_2024": 3450,
+        "share_dblp_2015_pct": 1.87,
+        "share_dblp_2024_pct": 1.76,
+        "cagr_2015_2024_pct": 2.2,
+        "unique_authors_2015_2024": 48798,
+        "prioritas_fase": "Pertahankan / Selektif"
+      }
+    },
+    "cross_cluster_lift_all_dblp": {
+      "AI & Sistem Otonom <-> Robotika & Kendali": {
+        "overlap_authors": 13695,
+        "conf_a_to_b_pct": 10.8,
+        "conf_b_to_a_pct": 21.42,
+        "lift_vs_all_dblp": 2.74
+      },
+      "AI & Sistem Otonom <-> Kesehatan & Bio-AI": {
+        "overlap_authors": 11519,
+        "conf_a_to_b_pct": 9.09,
+        "conf_b_to_a_pct": 15.64,
+        "lift_vs_all_dblp": 2.0
+      },
+      "AI & Sistem Otonom <-> Siber-Fisik & Keamanan": {
+        "overlap_authors": 8092,
+        "conf_a_to_b_pct": 6.38,
+        "conf_b_to_a_pct": 16.58,
+        "lift_vs_all_dblp": 2.12
+      },
+      "Robotika & Kendali <-> Kesehatan & Bio-AI": {
+        "overlap_authors": 5102,
+        "conf_a_to_b_pct": 7.98,
+        "conf_b_to_a_pct": 6.93,
+        "lift_vs_all_dblp": 1.76
+      },
+      "Robotika & Kendali <-> Siber-Fisik & Keamanan": {
+        "overlap_authors": 3440,
+        "conf_a_to_b_pct": 5.38,
+        "conf_b_to_a_pct": 7.05,
+        "lift_vs_all_dblp": 1.79
+      },
+      "Kesehatan & Bio-AI <-> Siber-Fisik & Keamanan": {
+        "overlap_authors": 3090,
+        "conf_a_to_b_pct": 4.2,
+        "conf_b_to_a_pct": 6.33,
+        "lift_vs_all_dblp": 1.39
+      }
+    },
+    "absent_venues_dropped": [
+      "acc"
+    ]
+  }
+}

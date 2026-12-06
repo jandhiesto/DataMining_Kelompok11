@@ -1,0 +1,46 @@
+{
+  "source_parquet": "data/clean_inproceedings.parquet",
+  "shared_filter_expr": "year <= 2024 and not is_workshop and in_conf_prefix",
+  "shared_code_snippet": "df = pd.read_parquet(\"data/clean_inproceedings.parquet\").query(\"year <= 2024 and not is_workshop and in_conf_prefix\")\nlong = df.explode(\"author_id\")[[\"author_id\", \"venue_key\", \"year\"]].drop_duplicates()",
+  "rows_before_filter": 1899038,
+  "rows_after_filter": 1691953,
+  "rows_removed_total": 207085,
+  "rows_removed_year_2025": 106249,
+  "rows_removed_workshop_all_years": 103683,
+  "rows_removed_non_conf_prefix_all_years": 2950,
+  "completeness_2024_vs_2025_local": {
+    "papers_2024": 207629,
+    "papers_2025": 106249,
+    "yoy_papers_pct": -48.83,
+    "venues_2024": 2164,
+    "venues_2025": 914,
+    "yoy_venues_pct": -57.76
+  },
+  "completeness_2024_vs_2025_dblp_2026_12_01_branch": {
+    "papers_2024": 213871,
+    "papers_2025": 200414,
+    "yoy_papers_2025_pct": -6.29,
+    "venues_2024": 2279,
+    "venues_2025": 1816,
+    "yoy_venues_2025_pct": -20.32
+  },
+  "filtered_stats": {
+    "year_min": 2015,
+    "year_max": 2024,
+    "unique_venues": 3758,
+    "exploded_author_paper_rows": 6557847,
+    "unique_author_venue_year_rows": 5436289,
+    "unique_authors": 1621838,
+    "multi_paper_same_venue_year_collapsed": 1121558,
+    "multi_paper_collapsed_pct": 17.1
+  },
+  "venue_workshop_breakdown": {
+    "total_venues": 4232,
+    "pure_main_venues": 3299,
+    "mixed_main_and_workshop_venues": 486,
+    "pure_workshop_venues": 447
+  },
+  "missing_ide_d_example_venues": [
+    "acc"
+  ]
+}
