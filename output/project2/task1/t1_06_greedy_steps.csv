@@ -1,0 +1,9 @@
+k,step,venue_key,marginal_authors,cumulative_authors
+3,1,nips,25122,25122
+3,2,emnlp,11538,36660
+3,3,iccv,10839,47499
+5,1,nips,25122,25122
+5,2,emnlp,11538,36660
+5,3,iccv,10839,47499
+5,4,icassp,8863,56362
+5,5,aaai,8099,64461

@@ -1,0 +1,56 @@
+{
+  "snapshot": "dblp-2026-12-01",
+  "source_raw_parquet": "raw_inproceedings_snapshot-dblp-2026-12-01_extracted-20261206.parquet",
+  "preprocessing_source": "src/build_clean_inproceedings_2026.py (branch project2/task0-task3-anggota3)",
+  "parquet_file": "clean_inproceedings_2026_12_01_from_raw_20261206.parquet",
+  "size_bytes": 151125799,
+  "sha256": "9bae5094bb06cd838bbc30ad2d72c943ddb2cd8af8b0f6a66f68637da6983aae",
+  "rows": 2001785,
+  "year_min": 2015,
+  "year_max": 2025,
+  "unique_venues": 4379,
+  "papers_by_year": {
+    "2015": 161320,
+    "2016": 162127,
+    "2017": 168117,
+    "2018": 176581,
+    "2019": 188765,
+    "2020": 172032,
+    "2021": 178476,
+    "2022": 178341,
+    "2023": 201741,
+    "2024": 213871,
+    "2025": 200414
+  },
+  "funnel": [
+    {
+      "step": "Raw extract: inproceedings 2015-2025 (dblp-2026-12-01, raw parquet extracted 2026-12-06)",
+      "rows_before": 2005431,
+      "rows_after": 2005431,
+      "removed": 0,
+      "note": ""
+    },
+    {
+      "step": "T01 Drop missing author/booktitle/venue_key/year",
+      "rows_before": 2005431,
+      "rows_after": 2002984,
+      "removed": 2447,
+      "note": ""
+    },
+    {
+      "step": "T04 Venue normalization",
+      "rows_before": 2002984,
+      "rows_after": 2002984,
+      "removed": 0,
+      "note": "unique venues=4,379"
+    },
+    {
+      "step": "T05 Remove Tier-2 duplicates",
+      "rows_before": 2002984,
+      "rows_after": 2001785,
+      "removed": 1199,
+      "note": ""
+    }
+  ],
+  "elapsed_seconds": 57.3
+}

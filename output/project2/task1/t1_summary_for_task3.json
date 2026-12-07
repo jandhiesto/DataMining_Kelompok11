@@ -1,0 +1,83 @@
+{
+  "snapshot": "dblp-2026-12-01",
+  "clean_file": "clean_inproceedings_2026_12_01_from_raw_20261206.parquet",
+  "clean_sha256": "9bae5094bb06cd838bbc30ad2d72c943ddb2cd8af8b0f6a66f68637da6983aae",
+  "shared_filter": "2015 <= year <= 2025 and not is_workshop and in_conf_prefix",
+  "filtered_rows": 1889750,
+  "filtered_unique_authors": 1773280,
+  "end_year": 2025,
+  "candidates": [
+    "nips",
+    "iclr",
+    "aaai",
+    "iccv",
+    "emnlp",
+    "acl",
+    "icml",
+    "icassp",
+    "cvpr",
+    "hci",
+    "chi",
+    "ijcnn",
+    "iros",
+    "mm",
+    "icra",
+    "cogsci",
+    "naacl",
+    "vtc",
+    "ijcai",
+    "bibm",
+    "icic",
+    "smc",
+    "interspeech",
+    "iscas",
+    "icc",
+    "miccai",
+    "icmcs",
+    "globecom",
+    "bigdataconf",
+    "cdc"
+  ],
+  "greedy": {
+    "3": {
+      "k": 3,
+      "year": 2025,
+      "greedy_venues": [
+        "nips",
+        "emnlp",
+        "iccv"
+      ],
+      "greedy_unique_authors": 47499,
+      "naive_venues": [
+        "nips",
+        "iclr",
+        "aaai"
+      ],
+      "naive_unique_authors": 45044,
+      "gain_authors": 2455,
+      "gain_pct": 5.45022644525353
+    },
+    "5": {
+      "k": 5,
+      "year": 2025,
+      "greedy_venues": [
+        "nips",
+        "emnlp",
+        "iccv",
+        "icassp",
+        "aaai"
+      ],
+      "greedy_unique_authors": 64461,
+      "naive_venues": [
+        "nips",
+        "iclr",
+        "aaai",
+        "iccv",
+        "emnlp"
+      ],
+      "naive_unique_authors": 63758,
+      "gain_authors": 703,
+      "gain_pct": 1.1026067317042567
+    }
+  }
+}
