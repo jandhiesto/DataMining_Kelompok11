@@ -831,6 +831,8 @@
     "t1_fig1_growth_papers.png",
     "t1_fig2_retention.png",
     "t1_fig3_growth_vs_retention.png",
+    "t1_fig4_retention_vs_size.png",
+    "t1_fig5_reach_packages.png",
     "t1_summary_for_task3.json",
     "t1_summary_per_conference.csv"
   ]
