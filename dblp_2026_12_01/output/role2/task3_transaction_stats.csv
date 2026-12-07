@@ -1,0 +1,17 @@
+Metrik,Author-Based,Author-Year-Based
+Jumlah Transaksi,"1,824,239","4,092,055"
+Jumlah Item Unik (venue_key),"4,379","4,379"
+Total Pasangan Transaksi-Item (NNZ),"4,862,223","6,508,786"
+Kepadatan Matriks (%),0.0609%,0.0363%
+Item per Transaksi — Min,1,1
+Item per Transaksi — Kuartil 1 (P25),1.0,1.0
+Item per Transaksi — Median (P50),1.0,1.0
+Item per Transaksi — Rata-rata (Mean),2.665,1.591
+Item per Transaksi — Kuartil 3 (P75),3.0,2.0
+Item per Transaksi — Persentil 95 (P95),9.0,4.0
+Item per Transaksi — Persentil 99 (P99),20.0,7.0
+Item per Transaksi — Maksimum,332,85
+Item per Transaksi — Standar Deviasi,4.428,1.399
+Transaksi 1 Item (len = 1),"1,065,061 (58.38%)","2,906,421 (71.03%)"
+Transaksi Multi-Item (len >= 2),"759,178 (41.62%)","1,185,634 (28.97%)"
+Transaksi >= 3 Item (len >= 3),"466,972 (25.60%)","523,194 (12.79%)"

@@ -1,0 +1,47 @@
+venue_key,n_rules_P1,n_rules_P2,n_rules_P3,n_rules_P4,venue_name,first_period_in_rules
+nips,1,8,39,498,NeurIPS,P1
+iclr,0,4,25,359,ICLR,P2
+aaai,0,5,21,318,AAAI,P2
+icml,1,5,15,306,ICML,P1
+acl,1,5,16,295,ACL,P1
+cvpr,2,8,30,280,CVPR,P1
+emnlp,1,5,16,253,EMNLP,P1
+mm,0,0,7,139,ACM Multimedia,P3
+iccv,1,1,15,129,ICCV,P1
+naacl,0,2,4,108,NAACL-HLT,P2
+ijcai,0,0,2,55,IJCAI,P3
+icassp,0,0,1,50,ICASSP,P3
+coling,0,0,0,33,COLING,P4
+eccv,1,5,3,26,ECCV,P1
+kdd,0,0,0,24,KDD,P4
+icmcs,0,0,0,21,ICME,P4
+www,0,0,0,20,WWW,P4
+iros,0,0,0,10,IROS,P4
+aistats,0,2,4,8,AISTATS,P2
+icra,0,0,1,8,ICRA,P3
+wacv,0,1,1,7,WACV,P2
+icc,6,2,3,4,ICC [icc],P1
+globecom,6,2,3,4,GLOBECOM,P1
+chi,2,2,2,2,CHI,P1
+cikm,0,0,0,2,CIKM,P4
+eacl,0,0,4,2,EACL,P3
+wcnc,2,0,0,2,WCNC [wcnc],P1
+vtc,3,2,2,2,VTC Fall,P1
+ijcnn,0,0,0,2,IJCNN,P4
+miccai,0,1,0,2,MICCAI,P2
+ofc,1,2,1,1,OFC,P1
+ecoc,1,1,1,1,ECOC,P1
+uist,1,1,1,1,UIST,P1
+interspeech,0,0,2,1,INTERSPEECH,P3
+ACMdis,0,1,1,1,Conference on Designing Interactive Systems,P2
+bmvc,0,1,1,1,BMVC,P2
+3dim,0,0,0,1,3DV,P4
+amcc,1,0,0,0,ACC,P1
+cscw,1,0,0,0,CSCW Companion,P1
+corl,0,0,1,0,CoRL,P3
+asru,0,0,1,0,ASRU,P3
+cdc,2,0,0,0,CDC,P1
+eucc,1,0,0,0,ECC [eucc],P1
+isbi,0,1,0,0,ISBI,P2
+uai,0,0,1,0,UAI,P3
+ps,0,1,0,0,OECC/PSC,P2

@@ -1,0 +1,11 @@
+no,author_id,n_items,venue_keys,venue_names
+1,Simon Oya,8,"acsac, ccs, csfw, eurosp, icassp, ndss, uss, wpes","ACSAC, CCS, CSF, EuroS&P, ICASSP, NDSS, USENIX Security Symposium, WPES"
+2,Mahmoud Elfar,7,"atva, biorob, cav, date, hci, iccps, icra","ATVA, BioRob, CAV, DATE, HCI, ICCPS, ICRA"
+3,Guibiao Liao,5,"aaai, cvpr, ecai, icmcs, mm","AAAI, CVPR, ECAI [ecai], ICME, ACM Multimedia"
+4,Fabrício Saggin,4,"amcc, cdc, eucc, iecon","ACC, CDC, ECC [eucc], IECON"
+5,Sajal Kumar,3,"bcb, bibm, icbra","BCB, BIBM, ICBRA"
+6,Hui-Ching Chen,2,"fie, iros","FIE, IROS"
+7,Zhengquan Zhao,2,"apcc, csndsp","APCC, CSNDSP"
+8,Bradley J. Gram-Hansen,2,"aies, aistats","AIES, AISTATS"
+9,Phoebe Su,1,isscc,ISSCC
+10,Piret Veerus,1,eScience,eScience

@@ -1,0 +1,11 @@
+no,author_id,year,n_items,venue_keys,venue_names
+1,Farshad Khorrami,2020,6,"amcc, ccta, cdc, ets, eucc, mlcad","ACC, CCTA, CDC, ETS, ECC [eucc], MLCAD"
+2,Ying He 0001,2024,6,"aaai, cvpr, eccv, nips, siggraph, uss","AAAI, CVPR, ECCV, NeurIPS, SIGGRAPH Posters, USENIX Security Symposium"
+3,Seungkeun Park,2025,5,"dyspan, icaiic, ictc, mobisys, vtc","DySPAN, ICAIIC, ICTC, MobiSys, VTC Fall"
+4,Leandro L. Minku,2015,3,"cec, esem, icse","CEC, ESEM, ICSE"
+5,Qingsong Ai,2024,3,"asiasim, icarm, m2vip","AsiaSim, ICARM, M2VIP"
+6,Josef Sivic,2015,2,"cvpr, iccp","CVPR, ICCP [iccp]"
+7,Joydeep Mitra,2021,2,"iasam, iccad","IAS [iasam], ICCAD [iccad]"
+8,Kailas Vodrahalli,2022,2,"aies, nips","AIES, NeurIPS"
+9,Atabak Nejadfard,2019,1,icinco,ICINCO
+10,Haixin Sun 0003,2021,1,icct,ICCT

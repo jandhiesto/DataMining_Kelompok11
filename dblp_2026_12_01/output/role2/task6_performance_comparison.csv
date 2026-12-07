@@ -1,0 +1,5 @@
+min_support_pct,min_support,min_count,candidates_apriori,fptree_nodes,itemsets_apriori,itemsets_fpgrowth,itemsets_identical,verified_vs_mlxtend,max_support_diff,n_1_itemsets,n_2_itemsets,n_3_itemsets,n_4plus_itemsets,rules_apriori_conf50,rules_fpgrowth_conf50,runtime_apriori_s,runtime_fpgrowth_s,speedup_ap_over_fp,peak_ram_apriori_mb,peak_ram_fpgrowth_mb
+0.1%,0.001,1825,170440,1024254,1500,1500,True,True,0.0,574,389,343,194,1343,1343,13.9633,57.446,0.24,351.28,300.15
+0.5%,0.005,9122,6537,187032,88,88,True,True,0.0,66,21,1,0,7,7,0.4355,17.1458,0.03,51.08,66.86
+1.0%,0.01,18243,4785,55765,30,30,True,True,0.0,29,1,0,0,1,1,0.1495,9.5589,0.02,51.08,51.08
+2.0%,0.02,36485,4394,62,6,6,True,True,0.0,6,0,0,0,0,0,0.0791,2.2906,0.03,51.08,51.08
