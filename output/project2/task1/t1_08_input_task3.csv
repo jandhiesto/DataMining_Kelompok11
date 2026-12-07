@@ -1,0 +1,19 @@
+ukuran,nilai,sumber
+Jumlah kandidat konferensi,30,t1_01_candidates_2025.csv
+"1. Tumbuh cepat, penulis loyal: jumlah konferensi",9,t1_07_sponsor_groups.csv
+"1. Tumbuh cepat, penulis loyal: penulis unik 2025 (gabungan, tanpa dobel)",81561,t1_07_sponsor_groups.csv + data bersih
+"2. Tumbuh cepat, penulis berganti: jumlah konferensi",6,t1_07_sponsor_groups.csv
+"2. Tumbuh cepat, penulis berganti: penulis unik 2025 (gabungan, tanpa dobel)",36844,t1_07_sponsor_groups.csv + data bersih
+"3. Tumbuh lambat, penulis loyal: jumlah konferensi",6,t1_07_sponsor_groups.csv
+"3. Tumbuh lambat, penulis loyal: penulis unik 2025 (gabungan, tanpa dobel)",31494,t1_07_sponsor_groups.csv + data bersih
+"4. Tumbuh lambat, penulis berganti: jumlah konferensi",9,t1_07_sponsor_groups.csv
+"4. Tumbuh lambat, penulis berganti: penulis unik 2025 (gabungan, tanpa dobel)",43402,t1_07_sponsor_groups.csv + data bersih
+"Paket 3 konferensi (NeurIPS, EMNLP, ICCV): penulis unik 2025",47499,t1_06_greedy_coverage.csv
+Paket 3 konferensi: tambahan jangkauan vs 3 konferensi terbesar (%),5.45,t1_06_greedy_coverage.csv
+Paket 3 konferensi terbukti optimal,True,t1_06_greedy_coverage.csv
+"Paket 5 konferensi (NeurIPS, EMNLP, ICCV, ICASSP, AAAI): penulis unik 2025",64461,t1_06_greedy_coverage.csv
+Paket 5 konferensi: tambahan jangkauan vs 5 konferensi terbesar (%),1.1,t1_06_greedy_coverage.csv
+Paket 5 konferensi terbukti optimal,True,t1_06_greedy_coverage.csv
+Korelasi Spearman ukuran vs retensi,0.45,t1_07_sponsor_groups.csv
+Paper setelah filter bersama (2015–2025),1889750,data bersih
+Penulis unik setelah filter bersama (2015–2025),1773280,data bersih

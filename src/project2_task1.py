@@ -21,7 +21,7 @@ Keputusan default (kesepakatan kelompok, bisa diubah lewat argumen):
 from __future__ import annotations
 
 import re
-from itertools import combinations
+from itertools import combinations, islice as itertools_islice
 from typing import Dict, List, Optional, Sequence, Set
 
 import numpy as np
@@ -163,11 +163,18 @@ def retention_summary(ret: pd.DataFrame) -> pd.DataFrame:
 def new_author_share(long: pd.DataFrame, venues: Sequence[str],
                      from_year: int = NEW_AUTHOR_FROM, end: int = END_YEAR) -> pd.DataFrame:
     """Proporsi penulis baru = penulis di v pada t yang belum pernah publikasi di v sebelumnya / total penulis v pada t.
-    'Sebelumnya' hanya bisa dilihat sampai 2015 (awal data), jadi nilai tetap sedikit berlebih."""
+
+    Setiap venue butuh dua tahun data sebagai pembanding sebelum penulis bisa disebut 'baru'.
+    Untuk venue yang ada sejak 2015, perhitungan mulai 2017 (`from_year`). Untuk venue yang baru muncul
+    di data setelah 2015 (misalnya ICLR mulai 2017), perhitungan mulai dari tahun aktif ketiganya;
+    tanpa aturan ini, tahun pertama venue tersebut selalu bernilai 100%.
+    'Sebelumnya' tetap hanya bisa dilihat sampai 2015 (awal data), jadi nilai masih sedikit berlebih."""
     l = long[long["venue_key"].isin(venues) & (long["year"] <= end)]
     first = l.groupby(["venue_key", "author_id"])["year"].min().rename("first_year")
     l = l.join(first, on=["venue_key", "author_id"])
-    l = l[l["year"] >= from_year].copy()
+    venue_years = l.groupby("venue_key")["year"].unique().map(sorted)
+    start = venue_years.map(lambda ys: max(from_year, ys[2]) if len(ys) >= 3 else np.inf)
+    l = l[l["year"] >= l["venue_key"].map(start)].copy()
     l["is_new"] = l["first_year"].eq(l["year"])
     out = l.groupby(["venue_key", "year"]).agg(
         authors=("author_id", "size"),
@@ -242,43 +249,60 @@ def attach_rules(pairs: pd.DataFrame, rules_parsed: pd.DataFrame) -> pd.DataFram
     return out
 
 
-def check_gemini_claims(rules_parsed: pd.DataFrame, long_tubes: pd.DataFrame, long_filtered: pd.DataFrame,
-                        end: int = END_YEAR) -> pd.DataFrame:
-    """Mencocokkan angka yang dikutip Gemini dengan data snapshot 2026-12-01.
-    long_tubes: penulis-venue 2015-2025 tanpa filter bersama (dasar Tubes 1 / Task 5).
-    long_filtered: penulis-venue setelah filter bersama (2015-end, tanpa workshop, conf)."""
-    def rule_val(a, b, col):
-        r = rule_lookup(rules_parsed, a, b)
+def check_gemini_claims(rules_new: pd.DataFrame, rules_old: Optional[pd.DataFrame],
+                        long_tubes_new: pd.DataFrame, long_tubes_old: Optional[pd.DataFrame],
+                        long_filtered: pd.DataFrame, end: int = END_YEAR) -> pd.DataFrame:
+    """Mencocokkan angka yang dikutip Gemini dengan dua snapshot.
+
+    rules_new / long_tubes_new : dasar Tubes 1 pada snapshot dblp-2026-12-01 (author-based, 2015-2025, tanpa filter bersama)
+    rules_old / long_tubes_old : dasar Tubes 1 pada snapshot dblp-2025-12-01 (data asal angka Gemini). Boleh None.
+    long_filtered              : penulis-venue setelah filter bersama (2015-end).
+
+    Jika nilai snapshot lama cocok dengan angka Gemini, selisih dengan snapshot baru berasal dari pembaruan data,
+    bukan dari kesalahan Gemini."""
+    def rule_val(rules, a, b, col, both_directions=True):
+        if rules is None:
+            return np.nan
+        r = rule_lookup(rules, a, b)
+        if r is None and both_directions:
+            r = rule_lookup(rules, b, a)
         return float(r[col]) if r is not None else np.nan
 
     def overlap(l, a, b):
+        if l is None:
+            return np.nan
         sa = set(l.loc[l["venue_key"] == a, "author_id"])
         sb = set(l.loc[l["venue_key"] == b, "author_id"])
-        return len(sa & sb)
+        return float(len(sa & sb))
 
-    lift_eo = rule_val("ecoc", "ofc", "lift")
-    if np.isnan(lift_eo):
-        lift_eo = rule_val("ofc", "ecoc", "lift")
-    lift_ci = rule_val("corl", "icra", "lift")
-    if np.isnan(lift_ci):
-        lift_ci = rule_val("icra", "corl", "lift")
     rows = [
-        {"klaim": "lift ECOC-OFC", "angka_gemini": 81.81, "nilai_2026": lift_eo,
-         "dasar": "aturan Task 5 snapshot 2026 (author-based, 2015-2025, tanpa filter bersama)"},
-        {"klaim": "lift CoRL-ICRA", "angka_gemini": 35.56, "nilai_2026": lift_ci,
-         "dasar": "aturan Task 5 snapshot 2026 (author-based, 2015-2025, tanpa filter bersama)"},
-        {"klaim": "confidence ICCV -> CVPR (%)", "angka_gemini": 69.5,
-         "nilai_2026": rule_val("iccv", "cvpr", "confidence") * 100,
-         "dasar": "aturan Task 5 snapshot 2026 (author-based, 2015-2025, tanpa filter bersama)"},
-        {"klaim": "irisan penulis ICLR-NeurIPS", "angka_gemini": 15503,
-         "nilai_2026": overlap(long_tubes, "iclr", "nips"),
-         "dasar": "penulis unik 2015-2025, tanpa filter bersama (dasar Tubes 1)"},
-        {"klaim": "irisan penulis ICLR-NeurIPS", "angka_gemini": 15503,
-         "nilai_2026": overlap(long_filtered, "iclr", "nips"),
-         "dasar": f"penulis unik 2015-{end}, filter bersama"},
+        ("lift ECOC-OFC", 81.81, lambda r: rule_val(r, "ecoc", "ofc", "lift")),
+        ("lift CoRL-ICRA", 35.56, lambda r: rule_val(r, "corl", "icra", "lift")),
+        ("confidence ICCV -> CVPR (%)", 69.5, lambda r: rule_val(r, "iccv", "cvpr", "confidence", False) * 100),
     ]
-    out = pd.DataFrame(rows)
-    out["selisih_pct"] = (out["nilai_2026"] - out["angka_gemini"]) / out["angka_gemini"] * 100
+    out = [{"klaim": k, "angka_gemini": g, "snapshot_2025_dasar_tubes1": f(rules_old),
+            "snapshot_2026_dasar_tubes1": f(rules_new), "snapshot_2026_filter_bersama": np.nan}
+           for k, g, f in rows]
+    out.append({"klaim": "irisan penulis ICLR-NeurIPS", "angka_gemini": 15503.0,
+                "snapshot_2025_dasar_tubes1": overlap(long_tubes_old, "iclr", "nips"),
+                "snapshot_2026_dasar_tubes1": overlap(long_tubes_new, "iclr", "nips"),
+                "snapshot_2026_filter_bersama": overlap(long_filtered, "iclr", "nips")})
+    out = pd.DataFrame(out)
+
+    def verdict(r):
+        old, new, g = r["snapshot_2025_dasar_tubes1"], r["snapshot_2026_dasar_tubes1"], r["angka_gemini"]
+        old_ok = not np.isnan(old) and abs(old - g) / g < 0.01
+        new_ok = abs(new - g) / g < 0.05
+        if old_ok and new_ok:
+            return "cocok; masih berlaku di snapshot 2026"
+        if old_ok:
+            return "cocok dengan snapshot 2025; berubah karena pembaruan data"
+        if np.isnan(old):
+            return "snapshot 2025 tidak tersedia; tidak bisa dipastikan"
+        return "tidak cocok dengan snapshot 2025 (angka Gemini perlu dicek ulang)"
+
+    out["selisih_2026_vs_gemini_pct"] = (out["snapshot_2026_dasar_tubes1"] - out["angka_gemini"]) / out["angka_gemini"] * 100
+    out["kesimpulan"] = out.apply(verdict, axis=1)
     return out
 
 
@@ -315,3 +339,37 @@ def greedy_max_coverage(long: pd.DataFrame, candidates: pd.DataFrame, k: int, ye
         "gain_pct": (len(covered) - naive_cov) / naive_cov * 100 if naive_cov else np.nan,
         "steps": pd.DataFrame(steps),
     }
+
+
+def exhaustive_max_coverage(long: pd.DataFrame, candidates: pd.DataFrame, k: int,
+                            year: int = END_YEAR, chunk: int = 2000) -> dict:
+    """Memeriksa SEMUA kombinasi k kandidat dan mengembalikan jangkauan maksimum yang sebenarnya.
+    Dipakai untuk membuktikan apakah hasil greedy optimal. Layak dihitung karena kandidat hanya 30
+    (C(30,3) = 4.060 dan C(30,5) = 142.506 kombinasi).
+
+    Cara hitung: setiap penulis diberi bitmask venue kandidat tempat ia publikasi pada `year`;
+    penulis dengan bitmask sama dikelompokkan. Jangkauan sebuah kombinasi = jumlah penulis
+    yang bitmask-nya beririsan dengan bitmask kombinasi."""
+    order = list(candidates["venue_key"])
+    pos = {v: i for i, v in enumerate(order)}
+    l = long[(long["year"] == year) & long["venue_key"].isin(order)]
+    bits = np.left_shift(np.int64(1), l["venue_key"].map(pos).to_numpy(dtype=np.int64))
+    # `long` unik per (penulis, venue, tahun), jadi jumlah bit = OR bit
+    author_mask = pd.Series(bits, index=l["author_id"].to_numpy()).groupby(level=0).sum()
+    counts = author_mask.value_counts()
+    masks, weights = counts.index.to_numpy(dtype=np.int64), counts.to_numpy(dtype=np.int64)
+
+    best_cov, best_combo, n = -1, None, 0
+    combos = combinations(range(len(order)), k)
+    while True:
+        block = list(itertools_islice(combos, chunk))
+        if not block:
+            break
+        cm = np.array([sum(1 << i for i in c) for c in block], dtype=np.int64)
+        cov = ((masks[None, :] & cm[:, None]) != 0).astype(np.int64) @ weights
+        j = int(cov.argmax())
+        if cov[j] > best_cov:
+            best_cov, best_combo = int(cov[j]), block[j]
+        n += len(block)
+    return {"k": k, "year": year, "n_combinations": n,
+            "best_venues": [order[i] for i in best_combo], "best_unique_authors": best_cov}

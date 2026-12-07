@@ -1,3 +1,3 @@
-k,year,greedy_venues,greedy_unique_authors,naive_venues,naive_unique_authors,gain_authors,gain_pct
-3,2025,"nips, emnlp, iccv",47499,"nips, iclr, aaai",45044,2455,5.45022644525353
-5,2025,"nips, emnlp, iccv, icassp, aaai",64461,"nips, iclr, aaai, iccv, emnlp",63758,703,1.1026067317042567
+k,year,greedy_venues,greedy_unique_authors,naive_venues,naive_unique_authors,gain_authors,gain_pct,exhaustive_best_unique_authors,greedy_is_optimal
+3,2025,"nips, emnlp, iccv",47499,"nips, iclr, aaai",45044,2455,5.45022644525353,47499,True
+5,2025,"nips, emnlp, iccv, icassp, aaai",64461,"nips, iclr, aaai, iccv, emnlp",63758,703,1.1026067317042567,64461,True

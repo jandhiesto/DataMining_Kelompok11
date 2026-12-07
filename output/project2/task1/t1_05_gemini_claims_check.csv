@@ -1,6 +1,5 @@
-klaim,angka_gemini,nilai_2026,dasar,selisih_pct
-lift ECOC-OFC,81.81,80.24731686043492,"aturan Task 5 snapshot 2026 (author-based, 2015-2025, tanpa filter bersama)",-1.91013707317575
-lift CoRL-ICRA,35.56,37.16439334858654,"aturan Task 5 snapshot 2026 (author-based, 2015-2025, tanpa filter bersama)",4.511792318859788
-confidence ICCV -> CVPR (%),69.5,56.99298115995566,"aturan Task 5 snapshot 2026 (author-based, 2015-2025, tanpa filter bersama)",-17.995710561214874
-irisan penulis ICLR-NeurIPS,15503.0,17851.0,"penulis unik 2015-2025, tanpa filter bersama (dasar Tubes 1)",15.14545571824808
-irisan penulis ICLR-NeurIPS,15503.0,17503.0,"penulis unik 2015-2025, filter bersama",12.900728891182354
+klaim,angka_gemini,snapshot_2025_dasar_tubes1,snapshot_2026_dasar_tubes1,snapshot_2026_filter_bersama,selisih_2026_vs_gemini_pct,kesimpulan
+lift ECOC-OFC,81.81,81.81439197437153,80.24731686043492,,-1.91013707317575,cocok; masih berlaku di snapshot 2026
+lift CoRL-ICRA,35.56,35.555046157746865,37.16439334858654,,4.511792318859788,cocok; masih berlaku di snapshot 2026
+confidence ICCV -> CVPR (%),69.5,69.51204135670154,56.99298115995566,,-17.995710561214874,cocok dengan snapshot 2025; berubah karena pembaruan data
+irisan penulis ICLR-NeurIPS,15503.0,15503.0,17851.0,17503.0,15.14545571824808,cocok dengan snapshot 2025; berubah karena pembaruan data
