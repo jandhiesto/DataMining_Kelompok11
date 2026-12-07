@@ -1,0 +1,262 @@
+{
+  "status": "FINAL_SYNCED_WITH_PROJECT2_UAS",
+  "snapshot": "dblp-2026-12-01",
+  "window": "2015-2025",
+  "task1_ide_c_final": {
+    "source_files": [
+      "output/project2/task1/t1_summary_for_task3.json",
+      "output/project2/task1/t1_08_input_task3.csv"
+    ],
+    "filtered_rows": 1889750,
+    "filtered_unique_authors": 1773280,
+    "n_candidates": 30,
+    "kelompok1_count": 9,
+    "kelompok1_unique_authors_2025": 81561,
+    "greedy_k3": {
+      "k": 3,
+      "year": 2025,
+      "greedy_venues": [
+        "nips",
+        "emnlp",
+        "iccv"
+      ],
+      "greedy_unique_authors": 47499,
+      "naive_venues": [
+        "nips",
+        "iclr",
+        "aaai"
+      ],
+      "naive_unique_authors": 45044,
+      "gain_authors": 2455,
+      "gain_pct": 5.45022644525353,
+      "exhaustive_best_unique_authors": 47499,
+      "greedy_is_optimal": true
+    },
+    "greedy_k5": {
+      "k": 5,
+      "year": 2025,
+      "greedy_venues": [
+        "nips",
+        "emnlp",
+        "iccv",
+        "icassp",
+        "aaai"
+      ],
+      "greedy_unique_authors": 64461,
+      "naive_venues": [
+        "nips",
+        "iclr",
+        "aaai",
+        "iccv",
+        "emnlp"
+      ],
+      "naive_unique_authors": 63758,
+      "gain_authors": 703,
+      "gain_pct": 1.1026067317042567,
+      "exhaustive_best_unique_authors": 64461,
+      "greedy_is_optimal": true
+    },
+    "spearman_size_vs_retention": 0.4456,
+    "top_2025_pairs": {
+      "acl_emnlp": {
+        "overlap": 4463,
+        "jaccard": 0.1822,
+        "lift": 8.8
+      },
+      "cvpr_iccv": {
+        "overlap": 4171,
+        "jaccard": 0.1737,
+        "lift": 8.74
+      },
+      "iclr_nips": {
+        "overlap": 5717,
+        "jaccard": 0.1631,
+        "lift": 6.01
+      },
+      "icml_nips": {
+        "overlap": 5048,
+        "jaccard": 0.1486,
+        "lift": 5.97
+      }
+    },
+    "cross_verify_exact_match": true
+  },
+  "task2_ide_d_final": {
+    "notebook_source": "notebooks/clustermap_walini_2015_2025.ipynb",
+    "full_dblp_records_2015_2025": {
+      "clean_inproceedings": 2001785,
+      "article_formal_journals": 1920218,
+      "article_corr_preprints": 770313,
+      "data_artifacts": 22241,
+      "proceedings_with_editors": 22380,
+      "total_full_dblp": 4736937
+    },
+    "clusters_reported": {
+      "AI_Autonomous": {
+        "total": 204593,
+        "unique_authors": 251731,
+        "cagr_15_25": 19.63,
+        "cagr_15_24": 19.43,
+        "corr_surge": 11.32
+      },
+      "CyberPhysical_Mfg_Sec": {
+        "total": 115737,
+        "unique_authors": 162779,
+        "cagr_15_25": 8.4,
+        "cagr_15_24": 8.42,
+        "corr_surge": 2.5
+      },
+      "Robotics_EV_Control": {
+        "total": 107510,
+        "unique_authors": 141710,
+        "cagr_15_25": 8.02,
+        "cagr_15_24": 7.64,
+        "corr_surge": 2.2
+      },
+      "HealthTech_BioAI": {
+        "total": 93666,
+        "unique_authors": 228288,
+        "cagr_15_25": 4.37,
+        "cagr_15_24": 5.23,
+        "corr_surge": 2.6
+      },
+      "SmartAgri_EarthObs": {
+        "total": 92885,
+        "unique_authors": 152418,
+        "cagr_15_25": 5.76,
+        "cagr_15_24": 15.1,
+        "corr_surge": 2.69
+      }
+    },
+    "zoning_full_dblp_population": 2911693,
+    "top_zoning_lifts": {
+      "Robotics_EV_Control <-> CyberPhysical_Mfg_Sec": {
+        "shared_authors": 36981,
+        "jaccard_pct": 13.82,
+        "lift": 4.67
+      },
+      "Robotics_EV_Control <-> AI_Autonomous": {
+        "shared_authors": 40389,
+        "jaccard_pct": 11.44,
+        "lift": 3.3
+      },
+      "CyberPhysical_Mfg_Sec <-> AI_Autonomous": {
+        "shared_authors": 38407,
+        "jaccard_pct": 10.21,
+        "lift": 2.73
+      },
+      "HealthTech_BioAI <-> AI_Autonomous": {
+        "shared_authors": 42028,
+        "jaccard_pct": 9.6,
+        "lift": 2.13
+      }
+    },
+    "openalex_benchmark_2015_2025": {
+      "ITB_Anchor_Only": {
+        "cs_papers": 3256,
+        "industry_collab_pct": 0.71,
+        "industry_21_25_pct": 1.19,
+        "intl_pct": 11.12,
+        "high_impact_pct": 2.0
+      },
+      "Bandung_Hub_Walini": {
+        "cs_papers": 12605,
+        "industry_collab_pct": 0.25,
+        "industry_21_25_pct": 0.41,
+        "intl_pct": 7.93,
+        "high_impact_pct": 1.44
+      },
+      "Indonesia_National": {
+        "cs_papers": 223979,
+        "industry_collab_pct": 0.1,
+        "industry_21_25_pct": 0.1,
+        "intl_pct": 4.35,
+        "high_impact_pct": 1.8
+      },
+      "Silicon_Valley_Core": {
+        "cs_papers": 27205,
+        "industry_collab_pct": 18.56,
+        "industry_21_25_pct": 18.65,
+        "intl_pct": 36.3,
+        "high_impact_pct": 27.11
+      },
+      "Tsukuba_Science_City": {
+        "cs_papers": 8025,
+        "industry_collab_pct": 10.44,
+        "industry_21_25_pct": 10.46,
+        "intl_pct": 20.62,
+        "high_impact_pct": 4.14
+      },
+      "Paris_Saclay_Cluster": {
+        "cs_papers": 28055,
+        "industry_collab_pct": 10.31,
+        "industry_21_25_pct": 10.23,
+        "intl_pct": 47.83,
+        "high_impact_pct": 9.73
+      }
+    },
+    "warm_tenants_2018_2025": {
+      "indonesia_company_cs_papers": 200,
+      "indonesia_unique_companies": 47,
+      "itb_direct_company_cs_papers": 20,
+      "itb_direct_unique_companies": 12,
+      "asean5_company_cs_papers": 5487,
+      "asean5_unique_companies": 58,
+      "indonesia_share_of_asean5_pct": 3.64
+    },
+    "bridge_scientists": {
+      "dblp_index_authors": 683680,
+      "openalex_candidates": 196,
+      "matched_full_dblp": 66,
+      "matched_indonesia_affiliated": 36
+    },
+    "workshop_sensitivity_audit": {
+      "AI_Autonomous": {
+        "reported_rafa": 204593,
+        "recomputed_exact": 204593,
+        "diff": 0,
+        "cagr_15_25_exact": 19.63,
+        "recomputed_no_workshop": 194313,
+        "cagr_15_25_no_workshop": 20.22,
+        "workshop_share_pct": 5.02
+      },
+      "Robotics_EV_Control": {
+        "reported_rafa": 107510,
+        "recomputed_exact": 107510,
+        "diff": 0,
+        "cagr_15_25_exact": 8.02,
+        "recomputed_no_workshop": 107491,
+        "cagr_15_25_no_workshop": 8.05,
+        "workshop_share_pct": 0.02
+      },
+      "HealthTech_BioAI": {
+        "reported_rafa": 93666,
+        "recomputed_exact": 93666,
+        "diff": 0,
+        "cagr_15_25_exact": 4.37,
+        "recomputed_no_workshop": 88529,
+        "cagr_15_25_no_workshop": 3.76,
+        "workshop_share_pct": 5.48
+      },
+      "CyberPhysical_Mfg_Sec": {
+        "reported_rafa": 115737,
+        "recomputed_exact": 115737,
+        "diff": 0,
+        "cagr_15_25_exact": 8.4,
+        "recomputed_no_workshop": 107751,
+        "cagr_15_25_no_workshop": 9.26,
+        "workshop_share_pct": 6.9
+      },
+      "SmartAgri_EarthObs": {
+        "reported_rafa": 92885,
+        "recomputed_exact": 92885,
+        "diff": 0,
+        "cagr_15_25_exact": 5.76,
+        "recomputed_no_workshop": 92885,
+        "cagr_15_25_no_workshop": 5.76,
+        "workshop_share_pct": 0.0
+      }
+    },
+    "cross_verify_exact_match": true
+  }
+}

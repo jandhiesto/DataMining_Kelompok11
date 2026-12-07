@@ -1,0 +1,14 @@
+skenario_uji,kriteria_diubah,delta_pp,w_K1,w_K2,w_K3,w_K4,w_K5,skor_total_c,skor_total_d,margin_c_minus_d,pemenang,berubah_dari_base
+Base Case (Bobot Awal),-,0,0.25,0.2,0.25,0.15,0.15,4.0,3.2,0.8,Ide C,Tidak
+K1 (+10 pp): Potensi Revenue (Expected Value),K1,10,0.35,0.1733,0.2167,0.13,0.13,4.0,3.3067,0.6933,Ide C,Tidak
+K1 (-10 pp): Potensi Revenue (Expected Value),K1,-10,0.15,0.2267,0.2833,0.17,0.17,4.0,3.0933,0.9067,Ide C,Tidak
+K2 (+10 pp): Kejelasan Pembeli & Akses Pasar,K2,10,0.2187,0.3,0.2187,0.1312,0.1312,4.0,3.175,0.825,Ide C,Tidak
+K2 (-10 pp): Kejelasan Pembeli & Akses Pasar,K2,-10,0.2812,0.1,0.2812,0.1687,0.1687,4.0,3.225,0.775,Ide C,Tidak
+K3 (+10 pp): Kekuatan Bukti Data (Langsung dari DBLP & Data Terbuka),K3,10,0.2167,0.1733,0.35,0.13,0.13,4.0,3.3067,0.6933,Ide C,Tidak
+K3 (-10 pp): Kekuatan Bukti Data (Langsung dari DBLP & Data Terbuka),K3,-10,0.2833,0.2267,0.15,0.17,0.17,4.0,3.0933,0.9067,Ide C,Tidak
+K4 (+10 pp): Waktu Menuju Revenue (Time-to-Revenue),K4,10,0.2206,0.1765,0.2206,0.25,0.1324,4.0,3.0588,0.9412,Ide C,Tidak
+K4 (-10 pp): Waktu Menuju Revenue (Time-to-Revenue),K4,-10,0.2794,0.2235,0.2794,0.05,0.1676,4.0,3.3412,0.6588,Ide C,Tidak
+K5 (+10 pp): Profil Risiko (Skor Tinggi = Risiko Lebih Rendah),K5,10,0.2206,0.1765,0.2206,0.1324,0.25,4.0,3.0588,0.9412,Ide C,Tidak
+K5 (-10 pp): Profil Risiko (Skor Tinggi = Risiko Lebih Rendah),K5,-10,0.2794,0.2235,0.2794,0.1676,0.05,4.0,3.3412,0.6588,Ide C,Tidak
+"Stress Test 1: Ide D skala ASEAN + non-CS (K1_D=5, K3_D=5, bobot base)","K1_D=5, K3_D=5",0,0.25,0.2,0.25,0.15,0.15,4.0,3.7,0.3,Ide C,Tidak
+"Stress Test 2 (Switching Point): K1_D=5, K3_D=5 & w_K1=40%, w_K3=30%, w_K4/K5=7.5%",Switching Point,0,0.4,0.15,0.3,0.075,0.075,4.0,4.25,-0.25,Ide D,Ya

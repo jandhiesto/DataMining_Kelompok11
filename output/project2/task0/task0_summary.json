@@ -1,0 +1,23 @@
+{
+  "snapshot": "dblp-2026-12-01",
+  "shared_filter_final": "2015 <= year <= 2025 and not is_workshop and in_conf_prefix",
+  "rows_2015_2025_all_clean": 2001785,
+  "rows_after_shared_filter": 1889750,
+  "unique_venues_filtered": 3871,
+  "exploded_author_paper_rows": 7447516,
+  "unique_author_venue_year_rows": 6159990,
+  "unique_authors_filtered": 1773280,
+  "workshop_rows_2015_2025": 109593,
+  "non_conf_prefix_2015_2025": 3161,
+  "reconciliation_with_task1_rakha": {
+    "task1_rows": 1889750,
+    "diff_rows": 0,
+    "task1_unique_authors": 1773280,
+    "diff_unique_authors": 0
+  },
+  "reconciliation_with_task2_rafa": {
+    "task2_inproc_rows": 2001785,
+    "diff_inproc_rows": 0,
+    "note": "Task 2 menggunakan Full-DBLP 2015-2025 (clean_inproceedings tanpa filter workshop + article formal/CoRR + data + proceedings) + OpenAlex. Dampak inklusi workshop telah diaudit di Task 3 (selisih 0%-6,9%, urutan 3 klaster utama & prioritas Fase 1/2 tidak berubah)."
+  }
+}
